@@ -5,7 +5,7 @@ import type { ProjectItem } from "@/data/projects";
 export function ProjectCard({ project }: { project: ProjectItem }) {
   return (
     <div className="hover relative overflow-hidden">
-      <Link href="/project-details" className="block relative text-white overflow-hidden">
+      <Link href={`/projects/${project.slug}`} className="block relative text-white overflow-hidden">
         <img
           src="/images/misc/up-right-arrow.webp"
           alt=""

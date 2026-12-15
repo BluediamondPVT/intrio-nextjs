@@ -7,12 +7,26 @@ import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ProjectCard } from "@/components/common/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { projects } from "@/data/projects";
+import type { ProjectItem } from "@/data/projects";
 import { useIsClient } from "@/hooks/useClientEnv";
 
-export function RelatedProjectsCarousel() {
+interface RelatedProjectsCarouselProps {
+  projects: ProjectItem[];
+  currentSlug?: string;
+}
+
+export function RelatedProjectsCarousel({
+  projects,
+  currentSlug,
+}: RelatedProjectsCarouselProps) {
   const swiperRef = useRef<SwiperInstance | null>(null);
   const mounted = useIsClient();
+
+  const related = projects.filter(
+    (project) => project.published && project.slug !== currentSlug
+  );
+
+  if (related.length === 0) return null;
 
   return (
     <section className="bg-color-op-1 intrio-section">
@@ -50,14 +64,14 @@ export function RelatedProjectsCarousel() {
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
             }}
-            loop
+            loop={related.length > 2}
             spaceBetween={30}
             slidesPerView={1}
             breakpoints={{
               600: { slidesPerView: 2 },
             }}
           >
-            {projects.map((project) => (
+            {related.map((project) => (
               <SwiperSlide key={project.slug}>
                 <ProjectCard project={project} />
               </SwiperSlide>
@@ -65,7 +79,7 @@ export function RelatedProjectsCarousel() {
           </Swiper>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-[30px]">
-            {projects.slice(0, 2).map((project) => (
+            {related.slice(0, 2).map((project) => (
               <ProjectCard key={project.slug} project={project} />
             ))}
           </div>

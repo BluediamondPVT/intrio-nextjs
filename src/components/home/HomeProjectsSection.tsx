@@ -7,10 +7,16 @@ import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { ProjectCard } from "@/components/common/ProjectCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { projects } from "@/data/projects";
+import { defaultProjects, type ProjectItem } from "@/data/projects";
 import { useIsClient } from "@/hooks/useClientEnv";
 
-export function HomeProjectsSection() {
+interface HomeProjectsSectionProps {
+  projects?: ProjectItem[];
+}
+
+export function HomeProjectsSection({
+  projects = defaultProjects,
+}: HomeProjectsSectionProps) {
   const swiperRef = useRef<SwiperInstance | null>(null);
   const mounted = useIsClient();
 
@@ -60,7 +66,7 @@ export function HomeProjectsSection() {
             onSwiper={(swiper) => {
               swiperRef.current = swiper;
             }}
-            loop
+            loop={projects.length > 2}
             spaceBetween={30}
             slidesPerView={1}
             breakpoints={{

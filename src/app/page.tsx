@@ -7,15 +7,18 @@ import { HomeServicesSection } from "@/components/home/HomeServicesSection";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { VideoBannerSection } from "@/components/home/VideoBannerSection";
 import { WorkProcessSection } from "@/components/home/WorkProcessSection";
+import { getPublishedProjectsCached } from "@/lib/projectsRepo";
 
-export default function Home() {
+export default async function Home() {
+  const projects = await getPublishedProjectsCached();
+
   return (
     <main>
       <HeroSlider />
       <HomeAboutSection />
       <HomeServicesSection />
       <TestimonialsSection />
-      <HomeProjectsSection />
+      <HomeProjectsSection projects={projects} />
       <WorkProcessSection />
       <VideoBannerSection />
       <HomeFaqSection />

@@ -1,5 +1,6 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { BackToTop } from "@/components/layout/BackToTop";
@@ -10,7 +11,20 @@ import { Preloader } from "@/components/layout/Preloader";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 
 export function SiteShell({ children }: { children: ReactNode }) {
+  const pathname = usePathname();
   const [extraOpen, setExtraOpen] = useState(false);
+
+  const isStudioRoute =
+    pathname.startsWith("/admin") || pathname.startsWith("/login");
+
+  if (isStudioRoute) {
+    return (
+      <>
+        <SmoothScroll />
+        {children}
+      </>
+    );
+  }
 
   return (
     <>

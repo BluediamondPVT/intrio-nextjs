@@ -33,7 +33,7 @@ const navItems: NavItem[] = [
     href: "/projects",
     children: [
       { label: "All Projects", href: "/projects" },
-      { label: "Project Details", href: "/project-details" },
+      { label: "Featured Project", href: "/projects/modern-minimalist-living-room" },
     ],
   },
   { label: "FAQ", href: "/faq" },
@@ -80,6 +80,7 @@ export function Header({ onOpenExtra }: HeaderProps) {
 
   const isActive = (item: NavItem) => {
     if (pathname === item.href) return true;
+    if (item.href === "/projects" && pathname.startsWith("/projects/")) return true;
     return item.children?.some((child) => child.href === pathname) ?? false;
   };
 

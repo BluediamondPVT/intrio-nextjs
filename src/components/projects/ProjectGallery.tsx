@@ -4,13 +4,22 @@ import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { useEffect, useState } from "react";
 
-const galleryImages = [
+const fallbackGallery = [
   "/images/misc/l1.webp",
   "/images/misc/l2.webp",
   "/images/misc/l3.webp",
 ];
 
-export function ProjectGallery() {
+interface ProjectGalleryProps {
+  images?: string[];
+  projectTitle?: string;
+}
+
+export function ProjectGallery({
+  images,
+  projectTitle = "Project",
+}: ProjectGalleryProps) {
+  const galleryImages = images && images.length > 0 ? images : fallbackGallery;
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
 
   useEffect(() => {
@@ -26,14 +35,14 @@ export function ProjectGallery() {
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [activeIndex]);
+  }, [activeIndex, galleryImages.length]);
 
   return (
     <>
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {galleryImages.map((src, idx) => (
           <button
-            key={src}
+            key={`${src}-${idx}`}
             type="button"
             onClick={() => setActiveIndex(idx)}
             className="block w-full p-0 border-0 bg-transparent cursor-pointer hover relative overflow-hidden"
@@ -45,8 +54,8 @@ export function ProjectGallery() {
               <div className="absolute inset-0 bg-black/50 hover-op-1 z-[2]" />
               <img
                 src={src}
-                alt={`Project detail ${idx + 1}`}
-                className="w-full h-auto hover-scale-1-2 block"
+                alt={`${projectTitle} detail ${idx + 1}`}
+                className="w-full h-auto aspect-[4/3] object-cover hover-scale-1-2 block"
               />
             </div>
           </button>
@@ -56,6 +65,9 @@ export function ProjectGallery() {
       <AnimatePresence>
         {activeIndex !== null && (
           <motion.div
+            role="dialog"
+            aria-modal="true"
+            aria-label={`${projectTitle} gallery lightbox`}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
@@ -87,7 +99,7 @@ export function ProjectGallery() {
 
             <img
               src={galleryImages[activeIndex]}
-              alt="Enlarged project view"
+              alt={`${projectTitle} enlarged view ${activeIndex + 1}`}
               onClick={(e) => e.stopPropagation()}
               className="max-h-[85vh] max-w-[90vw] object-contain"
             />

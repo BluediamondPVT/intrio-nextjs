@@ -13,9 +13,10 @@ const quickLinks = [
 
 const exploreLinks = [
   { label: "Service Details", href: "/service-details" },
-  { label: "Project Details", href: "/project-details" },
+  { label: "Featured Project", href: "/projects/modern-minimalist-living-room" },
   { label: "Blog Details", href: "/blog-details" },
   { label: "Free Consultation", href: "/contact" },
+  { label: "Studio Admin", href: "/login" },
 ];
 
 export function Footer() {

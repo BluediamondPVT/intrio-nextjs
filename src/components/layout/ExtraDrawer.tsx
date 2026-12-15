@@ -3,20 +3,14 @@
 import Lenis from "lenis";
 import { Check, Clock, Mail, MapPin } from "lucide-react";
 import Link from "next/link";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { SocialIcons } from "@/components/ui/SocialIcons";
+import { defaultProjects, type ProjectItem } from "@/data/projects";
 
 interface ExtraDrawerProps {
   isOpen: boolean;
   onClose: () => void;
 }
-
-const drawerProjects = [
-  "/images/projects-wide/1.webp",
-  "/images/projects-wide/2.webp",
-  "/images/projects-wide/3.webp",
-  "/images/projects-wide/4.webp",
-];
 
 const drawerServices = [
   "Furniture & Decor Selection",
@@ -29,6 +23,25 @@ const drawerServices = [
 
 export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
   const contentRef = useRef<HTMLDivElement>(null);
+  const [projects, setProjects] = useState<ProjectItem[]>(defaultProjects);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    let active = true;
+    fetch("/api/projects")
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { projects?: ProjectItem[] } | null) => {
+        if (active && data?.projects?.length) {
+          setProjects(data.projects);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [isOpen]);
+
+  const drawerProjects = projects.filter((p) => p.published).slice(0, 4);
 
   useEffect(() => {
     const el = contentRef.current;
@@ -97,10 +110,10 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
 
           <h4 className="mb-4">Latest Projects</h4>
           <div className="grid grid-cols-2 gap-4">
-            {drawerProjects.map((src, idx) => (
-              <div key={src} className="hover relative overflow-hidden">
+            {drawerProjects.map((project) => (
+              <div key={project.id} className="hover relative overflow-hidden">
                 <Link
-                  href="/project-details"
+                  href={`/projects/${project.slug}`}
                   onClick={onClose}
                   className="block relative text-white overflow-hidden"
                 >
@@ -111,8 +124,8 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
                   />
                   <div className="relative overflow-hidden">
                     <img
-                      src={src}
-                      alt={`Project ${idx + 1}`}
+                      src={project.image}
+                      alt={project.title}
                       className="w-full h-auto hover-scale-1-2"
                     />
                   </div>

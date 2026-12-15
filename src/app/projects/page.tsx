@@ -1,8 +1,20 @@
+import type { Metadata } from "next";
 import { PageBanner } from "@/components/common/PageBanner";
-import { ProjectCard } from "@/components/common/ProjectCard";
-import { projects } from "@/data/projects";
+import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
+import { getPublishedProjectsCached } from "@/lib/projectsRepo";
 
-export default function ProjectsPage() {
+export const metadata: Metadata = {
+  title: "Projects | Intrio — Interior Design",
+  description:
+    "Explore Intrio's residential and commercial interior design portfolio crafted with comfort, functionality, and timeless elegance.",
+  alternates: {
+    canonical: "/projects",
+  },
+};
+
+export default async function ProjectsPage() {
+  const projects = await getPublishedProjectsCached();
+
   return (
     <main>
       <PageBanner
@@ -13,11 +25,7 @@ export default function ProjectsPage() {
 
       <section className="intrio-section">
         <div className="container-intrio">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            {projects.map((project) => (
-              <ProjectCard key={project.slug} project={project} />
-            ))}
-          </div>
+          <ProjectsGrid projects={projects} />
         </div>
       </section>
     </main>

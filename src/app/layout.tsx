@@ -9,9 +9,13 @@ const googleSans = Google_Sans({
   style: ["normal", "italic"],
   variable: "--font-google-sans",
   display: "swap",
+  adjustFontFallback: false,
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  ),
   title: "Intrio — Interior Design",
   description:
     "We design refined interiors that blend comfort and style, creating spaces that feel inviting and functional.",
