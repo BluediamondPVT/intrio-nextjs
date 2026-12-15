@@ -4,11 +4,12 @@ import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { useState } from "react";
 import { BackToTop } from "@/components/layout/BackToTop";
+import { CookieConsent } from "@/components/layout/CookieConsent";
 import { ExtraDrawer } from "@/components/layout/ExtraDrawer";
 import { Footer } from "@/components/layout/Footer";
 import { Header } from "@/components/layout/Header";
-import { Preloader } from "@/components/layout/Preloader";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { VisitTracker } from "@/components/layout/VisitTracker";
 
 export function SiteShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
@@ -29,7 +30,6 @@ export function SiteShell({ children }: { children: ReactNode }) {
   return (
     <>
       <SmoothScroll />
-      <Preloader />
       <Header onOpenExtra={() => setExtraOpen(true)} />
       <ExtraDrawer isOpen={extraOpen} onClose={() => setExtraOpen(false)} />
       <div className="flex min-h-screen flex-col">
@@ -37,6 +37,8 @@ export function SiteShell({ children }: { children: ReactNode }) {
         <Footer />
       </div>
       <BackToTop />
+      <CookieConsent />
+      <VisitTracker />
     </>
   );
 }

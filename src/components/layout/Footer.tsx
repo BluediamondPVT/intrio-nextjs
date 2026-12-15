@@ -1,4 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
+import { CookieSettingsTrigger } from "@/components/layout/CookieConsent";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 
 const quickLinks = [
@@ -12,9 +14,9 @@ const quickLinks = [
 ];
 
 const exploreLinks = [
-  { label: "Service Details", href: "/service-details" },
+  { label: "Service Details", href: "/services/furniture-decor-selection" },
   { label: "Featured Project", href: "/projects/modern-minimalist-living-room" },
-  { label: "Blog Details", href: "/blog-details" },
+  { label: "Featured Article", href: "/blog/smart-layout-planning" },
   { label: "Free Consultation", href: "/contact" },
   { label: "Studio Admin", href: "/login" },
 ];
@@ -26,9 +28,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-10 justify-between">
           {/* Left Column */}
           <div>
-            <img
+            <Image
               src="/images/logo-white.webp"
               alt="Intrio"
+              width={170}
+              height={46}
               className="w-[170px] h-auto mb-2"
             />
             <div className="h-[30px]" />
@@ -74,9 +78,11 @@ export function Footer() {
           <div>
             <div className="flex items-center justify-between mb-6">
               <h2 className="mb-0">Get in Touch</h2>
-              <img
+              <Image
                 src="/images/ui/up-right-arrow.webp"
                 alt=""
+                width={60}
+                height={60}
                 className="w-[60px] opacity-50 h-auto"
               />
             </div>
@@ -88,12 +94,12 @@ export function Footer() {
               <div className="h-[20px]" />
 
               <div className="opacity-50 fs-15">Phone</div>
-              <h3>+929 333 9296</h3>
+              <h3>(212) 555-0134</h3>
 
               <div className="h-[20px]" />
 
               <div className="opacity-50 fs-15">Office Location</div>
-              <h3>100 S Main St, New York, NY</h3>
+              <h3>350 5th Ave, New York, NY 10118</h3>
 
               <div className="h-[20px]" />
             </div>
@@ -103,8 +109,9 @@ export function Footer() {
 
       {/* Subfooter */}
       <div className="mt-[50px] border-t border-white/10 py-[20px]">
-        <div className="container-intrio text-center text-white/80">
-          Copyright 2026 Intrio
+        <div className="container-intrio flex flex-col sm:flex-row items-center justify-between gap-2 text-white/80">
+          <span>Copyright 2026 Intrio</span>
+          <CookieSettingsTrigger />
         </div>
       </div>
     </footer>

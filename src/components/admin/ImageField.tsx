@@ -1,6 +1,7 @@
 "use client";
 
 import { ImagePlus, Trash2, Upload } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState } from "react";
 
 export const STUDIO_PRESET_IMAGES = [
@@ -24,7 +25,7 @@ function compressImageToWebpFile(file: File, maxWidth = 1600): Promise<File> {
     const reader = new FileReader();
     reader.onerror = () => resolve(file);
     reader.onload = () => {
-      const img = new Image();
+      const img = new window.Image();
       img.onerror = () => resolve(file);
       img.onload = () => {
         const ratio = img.width > maxWidth ? maxWidth / img.width : 1;
@@ -142,9 +143,11 @@ export function ImageField({ label, value, onChange, hint }: ImageFieldProps) {
 
       {value ? (
         <div className="relative overflow-hidden bg-[var(--bg-dark-1)] mb-3 group">
-          <img
+          <Image
             src={value}
             alt={label}
+            width={600}
+            height={300}
             className="w-full h-[150px] object-cover block"
           />
           <button
@@ -197,9 +200,11 @@ export function ImageField({ label, value, onChange, hint }: ImageFieldProps) {
                   : "border-black/10 hover:border-[var(--primary-color)]"
               }`}
             >
-              <img
+              <Image
                 src={preset}
                 alt=""
+                width={120}
+                height={80}
                 className="w-full h-[46px] object-cover block"
               />
             </button>

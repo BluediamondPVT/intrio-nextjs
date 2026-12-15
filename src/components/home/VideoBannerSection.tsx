@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useScroll, useTransform } from "framer-motion";
 import { X } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 import { useIsDesktop } from "@/hooks/useClientEnv";
@@ -50,9 +51,12 @@ export function VideoBannerSection() {
               </Reveal>
             </div>
             <div className="absolute inset-0 bg-[var(--bg-dark-1)] hover-op-05 z-[1]" />
-            <img
+            <Image
               src="/images/background/2.webp"
               alt="Interior design video showcase"
+              width={1920}
+              height={1080}
+              sizes="100vw"
               className="w-full h-auto block"
             />
           </motion.div>

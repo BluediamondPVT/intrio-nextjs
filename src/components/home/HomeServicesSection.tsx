@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
@@ -74,10 +75,15 @@ export function HomeServicesSection() {
             {homeServices.map((service) => (
               <SwiperSlide key={service.slug}>
                 <div className="hover relative overflow-hidden">
-                  <Link href="/service-details" className="block relative text-white overflow-hidden">
-                    <img
+                  <Link
+                  href={`/services/${service.slug}`}
+                  className="block relative text-white overflow-hidden"
+                >
+                    <Image
                       src="/images/misc/up-right-arrow.webp"
                       alt=""
+                      width={80}
+                      height={80}
                       className="absolute top-0 right-0 z-[2] w-[80px] p-5 hover-op-1"
                     />
                     <div className="absolute bottom-0 left-0 z-[4] p-6 pb-2">
@@ -85,9 +91,12 @@ export function HomeServicesSection() {
                     </div>
                     <div className="relative overflow-hidden">
                       <Reveal variant="scaleIn" duration={1.5}>
-                        <img
+                        <Image
                           src={service.image}
                           alt={service.title}
+                          width={700}
+                          height={900}
+                          sizes="(max-width: 600px) 100vw, (max-width: 1000px) 50vw, 25vw"
                           className="w-full h-auto hover-scale-1-2"
                         />
                       </Reveal>
@@ -102,11 +111,21 @@ export function HomeServicesSection() {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
             {homeServices.slice(0, 4).map((service) => (
               <div key={service.slug} className="hover relative overflow-hidden">
-                <Link href="/service-details" className="block relative text-white overflow-hidden">
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="block relative text-white overflow-hidden"
+                >
                   <div className="absolute bottom-0 left-0 z-[4] p-6 pb-2">
                     <h2 className="fs-40 text-white mb-2">{service.title}</h2>
                   </div>
-                  <img src={service.image} alt={service.title} className="w-full h-auto" />
+                  <Image
+                    src={service.image}
+                    alt={service.title}
+                    width={700}
+                    height={900}
+                    sizes="(max-width: 768px) 100vw, 25vw"
+                    className="w-full h-auto"
+                  />
                   <div className="gradient-edge-bottom h-[70%]" />
                 </Link>
               </div>

@@ -97,6 +97,7 @@ export async function POST(request: Request) {
     revalidatePath("/");
     revalidatePath("/projects");
     revalidatePath(`/projects/${slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json(
       { project: serializeProject(created.toObject() as RawProjectLean) },

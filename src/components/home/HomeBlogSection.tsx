@@ -1,9 +1,13 @@
 import { BlogCard } from "@/components/common/BlogCard";
 import { Reveal } from "@/components/ui/Reveal";
-import { blogPosts } from "@/data/blog";
+import { blogPosts, type BlogPost } from "@/data/blog";
 
-export function HomeBlogSection() {
-  const latestThree = blogPosts.slice(0, 3);
+interface HomeBlogSectionProps {
+  posts?: BlogPost[];
+}
+
+export function HomeBlogSection({ posts }: HomeBlogSectionProps) {
+  const latestThree = (posts && posts.length > 0 ? posts : blogPosts).slice(0, 3);
 
   return (
     <section className="bg-color-op-1 intrio-section">

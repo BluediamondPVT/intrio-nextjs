@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { RelatedProjectsCarousel } from "@/components/projects/RelatedProjectsCarousel";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Reveal } from "@/components/ui/Reveal";
 import { getProjectSpecs, type ProjectItem } from "@/data/projects";
 
@@ -15,9 +17,51 @@ export function ProjectDetailsView({
   relatedProjects,
 }: ProjectDetailsViewProps) {
   const specs = getProjectSpecs(project);
+  const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
 
   return (
     <main>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          description: project.metaDescription || project.introText,
+          image: project.heroImage || project.image,
+          dateCreated: project.year,
+          locationCreated: {
+            "@type": "Place",
+            name: project.location,
+          },
+          creator: {
+            "@type": "Organization",
+            name: "Intrio Interior Design",
+            url: siteUrl,
+          },
+          url: `${siteUrl}/projects/${project.slug}`,
+        }}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          itemListElement: [
+            { "@type": "ListItem", position: 1, name: "Home", item: siteUrl },
+            {
+              "@type": "ListItem",
+              position: 2,
+              name: "Projects",
+              item: `${siteUrl}/projects`,
+            },
+            {
+              "@type": "ListItem",
+              position: 3,
+              name: project.title,
+              item: `${siteUrl}/projects/${project.slug}`,
+            },
+          ],
+        }}
+      />
       <ProjectHero
         title={project.title}
         introText={project.introText}
@@ -68,9 +112,12 @@ export function ProjectDetailsView({
               <Reveal variant="zoomIn">
                 <div className="relative overflow-hidden">
                   <Reveal variant="scaleIn">
-                    <img
+                    <Image
                       src={project.showcaseImage || project.image}
                       alt={`${project.title} showcase`}
+                      width={900}
+                      height={1000}
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="w-full h-auto block"
                     />
                   </Reveal>

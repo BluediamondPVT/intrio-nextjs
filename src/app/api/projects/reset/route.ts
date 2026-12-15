@@ -28,6 +28,7 @@ export async function POST() {
     revalidateTag("projects", { expire: 0 });
     revalidatePath("/");
     revalidatePath("/projects");
+    revalidatePath("/sitemap.xml");
     for (const p of defaultProjects) {
       revalidateTag(`project-${p.slug}`, { expire: 0 });
       revalidatePath(`/projects/${p.slug}`);

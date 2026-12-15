@@ -101,6 +101,7 @@ export async function PATCH(
     revalidatePath("/projects");
     revalidatePath(`/projects/${current.slug}`);
     revalidatePath(`/projects/${updated.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ project: serializeProject(updated) });
   } catch (err) {
@@ -141,6 +142,7 @@ export async function DELETE(
     revalidatePath("/");
     revalidatePath("/projects");
     revalidatePath(`/projects/${deleted.slug}`);
+    revalidatePath("/sitemap.xml");
 
     return NextResponse.json({ deleted: true, id });
   } catch (err) {

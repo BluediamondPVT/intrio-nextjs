@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Star } from "lucide-react";
+import Image from "next/image";
 import { useRef } from "react";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -26,12 +27,18 @@ export function TestimonialsSection() {
       className="text-light relative overflow-hidden intrio-section bg-[var(--bg-dark-1)]"
     >
       {/* Jarallax Parallax Background */}
-      <motion.img
-        src="/images/background/1.webp"
-        alt=""
+      <motion.div
         style={{ y: bgY, scale: 1.25 }}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-transform"
-      />
+        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
+      >
+        <Image
+          src="/images/background/1.webp"
+          alt=""
+          fill
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
       <div className="sw-overlay opacity-60" />
 
       <div className="container-intrio relative z-[2]">

@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import { useRef } from "react";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -24,12 +25,19 @@ export function ProjectHero({ title, introText, heroImage }: ProjectHeroProps) {
       id="section-intro"
       className="bg-[var(--bg-dark-1)] text-light relative overflow-hidden p-0"
     >
-      <motion.img
-        src={heroImage}
-        alt={title}
+      <motion.div
         style={{ y: bgY, scale: 1.25 }}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-transform"
-      />
+        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
+      >
+        <Image
+          src={heroImage}
+          alt={title}
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
       <div className="sw-overlay opacity-40" />
 
       <div className="min-h-[800px] relative z-[4] flex flex-col justify-between">

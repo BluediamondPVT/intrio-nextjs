@@ -1,6 +1,14 @@
+import type { Metadata } from "next";
 import { PageBanner } from "@/components/common/PageBanner";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
+
+export const metadata: Metadata = {
+  title: "Contact & Free Interior Consultation",
+  description:
+    "Book a free interior design consultation with Intrio across New York, Los Angeles, Chicago, Houston, Miami, or Seattle.",
+  alternates: { canonical: "/contact" },
+};
 
 const offices = [
   {

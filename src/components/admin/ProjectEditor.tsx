@@ -1,6 +1,7 @@
 "use client";
 
 import { ArrowLeft, ArrowRight, Globe, Plus, Trash2, Upload, X } from "lucide-react";
+import Image from "next/image";
 import { useRef, useState, type FormEvent } from "react";
 import {
   ImageField,
@@ -558,9 +559,11 @@ export function ProjectEditor({
                     key={`${imgUrl}-${idx}`}
                     className="relative group bg-[var(--bg-dark-1)] overflow-hidden"
                   >
-                    <img
+                    <Image
                       src={imgUrl}
                       alt={`Gallery ${idx + 1}`}
+                      width={300}
+                      height={180}
                       className="w-full h-[92px] object-cover block"
                     />
                     <div className="absolute inset-x-0 bottom-0 p-1.5 bg-black/70 flex items-center justify-between opacity-0 group-hover:opacity-100 transition-opacity">
@@ -609,9 +612,11 @@ export function ProjectEditor({
             <div className="subtitle mb-3">Live Card Preview</div>
             <div className="hover relative overflow-hidden bg-[var(--bg-dark-1)]">
               <div className="relative text-white overflow-hidden">
-                <img
+                <Image
                   src="/images/misc/up-right-arrow.webp"
                   alt=""
+                  width={60}
+                  height={60}
                   className="absolute top-0 right-0 z-[2] w-[60px] p-4 hover-op-1"
                 />
                 <div className="absolute top-0 left-0 w-3/4 z-[4] p-5">
@@ -619,9 +624,11 @@ export function ProjectEditor({
                     {form.title || "Project Title Preview"}
                   </h3>
                 </div>
-                <img
+                <Image
                   src={form.image || "/images/projects-wide/1.webp"}
                   alt="Card preview"
+                  width={600}
+                  height={400}
                   className="w-full h-[240px] object-cover hover-scale-1-2 block"
                 />
                 <div className="gradient-edge-top opacity-60 h-[70%]" />

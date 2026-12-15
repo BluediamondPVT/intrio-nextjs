@@ -2,6 +2,7 @@
 
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ChevronRight } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRef } from "react";
 import { Reveal } from "@/components/ui/Reveal";
@@ -33,12 +34,19 @@ export function PageBanner({
       ref={sectionRef}
       className="bg-[var(--bg-dark-1)] text-light relative overflow-hidden intrio-section pt-[160px] pb-[110px]"
     >
-      <motion.img
-        src={bgImage}
-        alt=""
+      <motion.div
         style={{ y: bgY, scale: 1.25 }}
-        className="absolute inset-0 w-full h-full object-cover pointer-events-none will-change-transform"
-      />
+        className="absolute inset-0 w-full h-full pointer-events-none will-change-transform"
+      >
+        <Image
+          src={bgImage}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-cover"
+        />
+      </motion.div>
       <div className="gradient-edge-bottom h-1/2 opacity-60" />
       <div className="sw-overlay opacity-50" />
 
@@ -48,7 +56,9 @@ export function PageBanner({
             <div className="hidden md:block h-[60px]" />
             <Reveal variant="fadeInUp" delay={0.2}>
               {isArticleTitle ? (
-                <h2 className="mb-3 text-white">{title}</h2>
+                <h1 className="mb-3 text-white text-[32px] md:text-[48px] leading-[1.1]">
+                  {title}
+                </h1>
               ) : (
                 <h1 className="mb-3 text-white text-[42px] md:text-[60px] leading-[1.05]">
                   {title}

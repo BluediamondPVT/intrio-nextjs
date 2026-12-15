@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronDown, Menu, X } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -25,7 +26,7 @@ const navItems: NavItem[] = [
     href: "/services",
     children: [
       { label: "All Services", href: "/services" },
-      { label: "Service Details", href: "/service-details" },
+      { label: "Furniture & Decor", href: "/services/furniture-decor-selection" },
     ],
   },
   {
@@ -42,7 +43,7 @@ const navItems: NavItem[] = [
     href: "/blog",
     children: [
       { label: "All Posts", href: "/blog" },
-      { label: "Blog Details", href: "/blog-details" },
+      { label: "Featured Article", href: "/blog/smart-layout-planning" },
     ],
   },
   { label: "Contact", href: "/contact" },
@@ -81,6 +82,8 @@ export function Header({ onOpenExtra }: HeaderProps) {
   const isActive = (item: NavItem) => {
     if (pathname === item.href) return true;
     if (item.href === "/projects" && pathname.startsWith("/projects/")) return true;
+    if (item.href === "/services" && pathname.startsWith("/services/")) return true;
+    if (item.href === "/blog" && pathname.startsWith("/blog/")) return true;
     return item.children?.some((child) => child.href === pathname) ?? false;
   };
 
@@ -97,9 +100,12 @@ export function Header({ onOpenExtra }: HeaderProps) {
           {/* Logo */}
           <div className="flex items-center">
             <Link href="/" className="block" onClick={() => setMobileOpen(false)}>
-              <img
+              <Image
                 src="/images/logo-white.webp"
                 alt="Intrio"
+                width={130}
+                height={36}
+                priority
                 className="w-[130px] max-w-[130px] h-auto"
               />
             </Link>

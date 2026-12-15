@@ -1,8 +1,17 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import { TeamSection } from "@/components/about/TeamSection";
 import { PageBanner } from "@/components/common/PageBanner";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
+
+export const metadata: Metadata = {
+  title: "About Our Interior Design Studio",
+  description:
+    "Meet Intrio's experienced design team with 20+ years of interior architecture expertise, 150+ awards, and 23,000+ satisfied clients.",
+  alternates: { canonical: "/about" },
+};
 
 const stats = [
   { to: 65250, label: "Design Hours Completed", delay: 0 },
@@ -27,9 +36,12 @@ export default function AboutPage() {
               <Reveal variant="zoomIn">
                 <div className="relative overflow-hidden">
                   <Reveal variant="scaleIn">
-                    <img
+                    <Image
                       src="/images/misc/s1.webp"
                       alt="About Intrio"
+                      width={800}
+                      height={1000}
+                      sizes="(max-width: 768px) 100vw, 50vw"
                       className="w-full h-auto block"
                     />
                   </Reveal>
@@ -53,9 +65,11 @@ export default function AboutPage() {
               </Reveal>
               <Reveal variant="fadeInRight" delay={0.6}>
                 <div className="text-right">
-                  <img
+                  <Image
                     src="/images/misc/signature.webp"
                     alt="John Smith Signature"
+                    width={150}
+                    height={60}
                     className="w-[150px] h-auto ml-auto mb-2"
                   />
                   <h3 className="hs-5 mb-0">John Smith</h3>

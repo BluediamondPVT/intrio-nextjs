@@ -1,7 +1,16 @@
+import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { PageBanner } from "@/components/common/PageBanner";
 import { Reveal } from "@/components/ui/Reveal";
 import { servicesGrid } from "@/data/services";
+
+export const metadata: Metadata = {
+  title: "Interior Design Services",
+  description:
+    "Explore Intrio's residential, commercial, renovation, 3D rendering, concept development, and furniture curation services.",
+  alternates: { canonical: "/services" },
+};
 
 export default function ServicesPage() {
   return (
@@ -17,10 +26,15 @@ export default function ServicesPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {servicesGrid.map((service) => (
               <div key={service.slug} className="hover relative overflow-hidden">
-                <Link href="/service-details" className="block relative text-white overflow-hidden">
-                  <img
+                <Link
+                  href={`/services/${service.slug}`}
+                  className="block relative text-white overflow-hidden"
+                >
+                  <Image
                     src="/images/misc/up-right-arrow.webp"
                     alt=""
+                    width={80}
+                    height={80}
                     className="absolute top-0 right-0 z-[2] w-[80px] p-5 hover-op-1"
                   />
                   <div className="absolute bottom-0 left-0 z-[4] p-6 pb-2">
@@ -30,9 +44,12 @@ export default function ServicesPage() {
                   </div>
                   <div className="relative overflow-hidden">
                     <Reveal variant="scaleIn" duration={1.5}>
-                      <img
+                      <Image
                         src={service.image}
                         alt={service.title}
+                        width={700}
+                        height={900}
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className="w-full h-auto hover-scale-1-2 block"
                       />
                     </Reveal>

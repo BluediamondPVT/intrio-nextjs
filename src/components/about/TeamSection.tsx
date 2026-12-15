@@ -1,6 +1,7 @@
 "use client";
 
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import Image from "next/image";
 import { useRef } from "react";
 import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
@@ -17,7 +18,14 @@ function TeamCard({ name, role, image }: { name: string; role: string; image: st
     <div className="bg-light overflow-hidden">
       <div className="grid grid-cols-1 sm:grid-cols-2 items-center">
         <div>
-          <img src={image} alt={name} className="w-full h-auto block" />
+          <Image
+            src={image}
+            alt={name}
+            width={600}
+            height={700}
+            sizes="(max-width: 640px) 100vw, 25vw"
+            className="w-full h-auto block"
+          />
         </div>
         <div className="p-6 text-center">
           <h3 className="mb-0">{name}</h3>

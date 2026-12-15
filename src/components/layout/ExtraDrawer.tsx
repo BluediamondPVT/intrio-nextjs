@@ -2,24 +2,22 @@
 
 import Lenis from "lenis";
 import { Check, Clock, Mail, MapPin } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import { defaultProjects, type ProjectItem } from "@/data/projects";
+import { homeServices } from "@/data/services";
 
 interface ExtraDrawerProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-const drawerServices = [
-  "Furniture & Decor Selection",
-  "Concept Development",
-  "Renovation & Space Planning",
-  "Visual Design Rendering",
-  "Residential Interior Design",
-  "Commercial Interior Design",
-];
+const drawerServices = homeServices.map((s) => ({
+  title: s.title,
+  href: `/services/${s.slug}`,
+}));
 
 export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
   const contentRef = useRef<HTMLDivElement>(null);
@@ -100,9 +98,11 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
           id="extra-content"
           className="absolute inset-0 overflow-y-auto p-[50px] pr-[60px]"
         >
-          <img
+          <Image
             src="/images/logo-white.webp"
             alt="Intrio"
+            width={150}
+            height={42}
             className="w-[150px] h-auto"
           />
 
@@ -117,15 +117,19 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
                   onClick={onClose}
                   className="block relative text-white overflow-hidden"
                 >
-                  <img
+                  <Image
                     src="/images/misc/up-right-arrow.webp"
                     alt=""
+                    width={40}
+                    height={40}
                     className="absolute top-0 right-0 z-[2] w-[40px] p-3 hover-op-1"
                   />
                   <div className="relative overflow-hidden">
-                    <img
+                    <Image
                       src={project.image}
                       alt={project.title}
+                      width={400}
+                      height={260}
                       className="w-full h-auto hover-scale-1-2"
                     />
                   </div>
@@ -140,17 +144,17 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
           <h4 className="mb-4">Our Services</h4>
           <ul className="m-0 p-0 list-none space-y-2">
             {drawerServices.map((service) => (
-              <li key={service} className="relative pl-7">
+              <li key={service.href} className="relative pl-7">
                 <Check
                   className="absolute left-0 top-[6px] h-[16px] w-[16px] text-white"
                   strokeWidth={2.5}
                 />
                 <Link
-                  href="/services"
+                  href={service.href}
                   onClick={onClose}
                   className="text-white/85 hover:text-white no-underline transition-colors"
                 >
-                  {service}
+                  {service.title}
                 </Link>
               </li>
             ))}
@@ -166,7 +170,7 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[var(--primary-color)] shrink-0" />
-              <span>100 S Main St, New York,</span>
+              <span>350 5th Ave, New York, NY 10118</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-[var(--primary-color)] shrink-0" />

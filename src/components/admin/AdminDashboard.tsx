@@ -3,6 +3,8 @@
 import { AnimatePresence, motion } from "framer-motion";
 import {
   AlertCircle,
+  BarChart3,
+  BookOpen,
   CheckCircle2,
   ExternalLink,
   Eye,
@@ -15,15 +17,20 @@ import {
   Search,
   Trash2,
 } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState } from "react";
+import { AnalyticsDashboard } from "@/components/admin/AnalyticsDashboard";
+import { BlogEditor, evaluateBlogSeo } from "@/components/admin/BlogEditor";
 import { ProjectEditor } from "@/components/admin/ProjectEditor";
 import { FxButton } from "@/components/ui/FxButton";
 import { Reveal } from "@/components/ui/Reveal";
+import type { BlogPost } from "@/data/blog";
 import type { ProjectItem } from "@/data/projects";
 
 type FilterStatus = "all" | "published" | "draft";
+type AdminSection = "analytics" | "projects" | "blogs";
 
 interface AdminUser {
   userId: string;
@@ -37,10 +44,12 @@ export function AdminDashboard() {
 
   const [user, setUser] = useState<AdminUser | null>(null);
   const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [blogs, setBlogs] = useState<BlogPost[]>([]);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [apiError, setApiError] = useState<string | null>(null);
 
+  const [section, setSection] = useState<AdminSection>("projects");
   const [mode, setMode] = useState<"list" | "create" | "edit">("list");
   const [editingId, setEditingId] = useState<string | null>(null);
   const [search, setSearch] = useState("");
@@ -68,16 +77,29 @@ export function AdminDashboard() {
         }
         setUser(meData.user);
 
-        const projRes = await fetch("/api/projects?scope=admin");
-        const projData = (await projRes.json()) as {
-          projects?: ProjectItem[];
-          error?: string;
-        };
+        const [projRes, blogRes] = await Promise.all([
+          fetch("/api/projects?scope=admin"),
+          fetch("/api/blogs?scope=admin"),
+        ]);
+        const [projData, blogData] = (await Promise.all([
+          projRes.json(),
+          blogRes.json(),
+        ])) as [
+          { projects?: ProjectItem[]; error?: string },
+          { blogs?: BlogPost[]; error?: string }
+        ];
         if (!active) return;
+
         if (!projRes.ok) {
           setApiError(projData.error || "Failed to load projects from MongoDB.");
         } else {
           setProjects(projData.projects ?? []);
+        }
+
+        if (!blogRes.ok) {
+          setApiError(blogData.error || "Failed to load blogs from MongoDB.");
+        } else {
+          setBlogs(blogData.blogs ?? []);
         }
       } catch {
         if (active) {
@@ -108,7 +130,12 @@ export function AdminDashboard() {
     [projects, editingId]
   );
 
-  const stats = useMemo(() => {
+  const editingBlog = useMemo(
+    () => blogs.find((b) => b.id === editingId),
+    [blogs, editingId]
+  );
+
+  const projectStats = useMemo(() => {
     const publishedCount = projects.filter((p) => p.published).length;
     const draftCount = projects.length - publishedCount;
     const totalGallery = projects.reduce((acc, p) => acc + p.gallery.length, 0);
@@ -119,6 +146,24 @@ export function AdminDashboard() {
       gallery: totalGallery,
     };
   }, [projects]);
+
+  const blogStats = useMemo(() => {
+    const publishedCount = blogs.filter((b) => b.published).length;
+    const draftCount = blogs.length - publishedCount;
+    const avgSeo =
+      blogs.length > 0
+        ? Math.round(
+            blogs.reduce((acc, b) => acc + evaluateBlogSeo(b).score, 0) /
+              blogs.length
+          )
+        : 0;
+    return {
+      total: blogs.length,
+      published: publishedCount,
+      drafts: draftCount,
+      avgSeo,
+    };
+  }, [blogs]);
 
   const filteredProjects = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -135,13 +180,30 @@ export function AdminDashboard() {
     });
   }, [projects, search, statusFilter]);
 
+  const filteredBlogs = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return blogs.filter((b) => {
+      if (statusFilter === "published" && !b.published) return false;
+      if (statusFilter === "draft" && b.published) return false;
+      if (!q) return true;
+      return (
+        b.title.toLowerCase().includes(q) ||
+        b.slug.toLowerCase().includes(q) ||
+        b.focusKeyword.toLowerCase().includes(q) ||
+        b.tags.some((t) => t.toLowerCase().includes(q))
+      );
+    });
+  }, [blogs, search, statusFilter]);
+
   if (loading || !user) {
     return (
       <div className="min-h-screen bg-[var(--bg-dark-1)] text-white flex items-center justify-center">
         <div className="text-center">
-          <img
+          <Image
             src="/images/logo-white.webp"
             alt="Intrio"
+            width={140}
+            height={38}
             className="w-[140px] h-auto mx-auto mb-4 opacity-90"
           />
           <div className="text-[13px] uppercase tracking-[0.2em] text-white/60">
@@ -152,7 +214,19 @@ export function AdminDashboard() {
     );
   }
 
-  const handleSave = async (draft: ProjectItem) => {
+  const switchSection = (nextSection: AdminSection, nextMode: "list" | "create" = "list") => {
+    setSection(nextSection);
+    setMode(nextMode);
+    setEditingId(null);
+    setSearch("");
+    setStatusFilter("all");
+    setConfirmDeleteId(null);
+    setConfirmReset(false);
+    setApiError(null);
+  };
+
+  /* Project Handlers */
+  const handleSaveProject = async (draft: ProjectItem) => {
     setSaving(true);
     setApiError(null);
     const isEdit = mode === "edit" && Boolean(draft.id);
@@ -179,9 +253,7 @@ export function AdminDashboard() {
 
       const saved = data.project;
       setProjects((prev) =>
-        isEdit
-          ? prev.map((p) => (p.id === saved.id ? saved : p))
-          : [saved, ...prev]
+        isEdit ? prev.map((p) => (p.id === saved.id ? saved : p)) : [saved, ...prev]
       );
       setMode("list");
       setEditingId(null);
@@ -192,13 +264,13 @@ export function AdminDashboard() {
       );
       router.refresh();
     } catch {
-      setApiError("Network error while saving to MongoDB.");
+      setApiError("Network error while saving project to MongoDB.");
     } finally {
       setSaving(false);
     }
   };
 
-  const handleTogglePublished = async (project: ProjectItem) => {
+  const handleToggleProject = async (project: ProjectItem) => {
     setApiError(null);
     try {
       const res = await fetch(`/api/projects/${project.id}`, {
@@ -228,7 +300,7 @@ export function AdminDashboard() {
     }
   };
 
-  const handleDelete = async (project: ProjectItem) => {
+  const handleDeleteProject = async (project: ProjectItem) => {
     setApiError(null);
     try {
       const res = await fetch(`/api/projects/${project.id}`, {
@@ -248,7 +320,7 @@ export function AdminDashboard() {
     }
   };
 
-  const handleReset = async () => {
+  const handleResetProjects = async () => {
     setApiError(null);
     try {
       const res = await fetch("/api/projects/reset", { method: "POST" });
@@ -269,6 +341,122 @@ export function AdminDashboard() {
     }
   };
 
+  /* Blog Handlers */
+  const handleSaveBlog = async (draft: BlogPost) => {
+    setSaving(true);
+    setApiError(null);
+    const isEdit = mode === "edit" && Boolean(draft.id);
+
+    try {
+      const endpoint = isEdit ? `/api/blogs/${draft.id}` : "/api/blogs";
+      const method = isEdit ? "PATCH" : "POST";
+      const res = await fetch(endpoint, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(draft),
+      });
+
+      const data = (await res.json()) as {
+        blog?: BlogPost;
+        error?: string;
+      };
+
+      if (!res.ok || !data.blog) {
+        setApiError(data.error || "Failed to save blog article.");
+        setSaving(false);
+        return;
+      }
+
+      const saved = data.blog;
+      setBlogs((prev) =>
+        isEdit ? prev.map((b) => (b.id === saved.id ? saved : b)) : [saved, ...prev]
+      );
+      setMode("list");
+      setEditingId(null);
+      setToast(
+        isEdit
+          ? `Updated "${saved.title}" in MongoDB.`
+          : `Published "${saved.title}" at /blog/${saved.slug}.`
+      );
+      router.refresh();
+    } catch {
+      setApiError("Network error while saving blog article to MongoDB.");
+    } finally {
+      setSaving(false);
+    }
+  };
+
+  const handleToggleBlog = async (blog: BlogPost) => {
+    setApiError(null);
+    try {
+      const res = await fetch(`/api/blogs/${blog.id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ published: !blog.published }),
+      });
+      const data = (await res.json()) as {
+        blog?: BlogPost;
+        error?: string;
+      };
+      if (!res.ok || !data.blog) {
+        setApiError(data.error || "Failed to update article visibility.");
+        return;
+      }
+      setBlogs((prev) =>
+        prev.map((b) => (b.id === blog.id ? data.blog! : b))
+      );
+      setToast(
+        data.blog.published
+          ? `"${blog.title}" is now Live.`
+          : `"${blog.title}" moved to Draft.`
+      );
+      router.refresh();
+    } catch {
+      setApiError("Network error while updating visibility.");
+    }
+  };
+
+  const handleDeleteBlog = async (blog: BlogPost) => {
+    setApiError(null);
+    try {
+      const res = await fetch(`/api/blogs/${blog.id}`, {
+        method: "DELETE",
+      });
+      if (!res.ok) {
+        const data = (await res.json()) as { error?: string };
+        setApiError(data.error || "Failed to delete blog article.");
+        return;
+      }
+      setBlogs((prev) => prev.filter((b) => b.id !== blog.id));
+      setConfirmDeleteId(null);
+      setToast(`Deleted "${blog.title}" from MongoDB.`);
+      router.refresh();
+    } catch {
+      setApiError("Network error while deleting article.");
+    }
+  };
+
+  const handleResetBlogs = async () => {
+    setApiError(null);
+    try {
+      const res = await fetch("/api/blogs/reset", { method: "POST" });
+      const data = (await res.json()) as {
+        blogs?: BlogPost[];
+        error?: string;
+      };
+      if (!res.ok || !data.blogs) {
+        setApiError(data.error || "Failed to reset demo blog articles.");
+        return;
+      }
+      setBlogs(data.blogs);
+      setConfirmReset(false);
+      setToast("Restored 6 default Intrio SEO articles in MongoDB.");
+      router.refresh();
+    } catch {
+      setApiError("Network error while resetting demo articles.");
+    }
+  };
+
   const handleLogout = async () => {
     await fetch("/api/auth/logout", { method: "POST" });
     router.push("/login");
@@ -282,9 +470,11 @@ export function AdminDashboard() {
         <div>
           <div className="p-6 lg:p-8 border-b border-white/10 flex items-center justify-between lg:block">
             <Link href="/" className="inline-block">
-              <img
+              <Image
                 src="/images/logo-white.webp"
                 alt="Intrio"
+                width={135}
+                height={36}
                 className="w-[135px] h-auto"
               />
             </Link>
@@ -296,40 +486,71 @@ export function AdminDashboard() {
           <nav className="p-4 lg:p-6 flex lg:flex-col gap-2 overflow-x-auto">
             <button
               type="button"
-              onClick={() => {
-                setMode("list");
-                setEditingId(null);
-                setApiError(null);
-              }}
+              onClick={() => switchSection("analytics", "list")}
               className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
-                mode === "list"
+                section === "analytics"
+                  ? "bg-[var(--primary-color)] text-white font-medium"
+                  : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <BarChart3 className="h-4 w-4 shrink-0" />
+              <span>Analytics &amp; Visitors</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => switchSection("projects", "list")}
+              className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
+                section === "projects" && mode === "list"
                   ? "bg-[var(--primary-color)] text-white font-medium"
                   : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
               }`}
             >
               <FolderKanban className="h-4 w-4 shrink-0" />
-              <span>Portfolio Projects</span>
+              <span>Projects ({projects.length})</span>
             </button>
 
             <button
               type="button"
-              onClick={() => {
-                setEditingId(null);
-                setApiError(null);
-                setMode("create");
-              }}
+              onClick={() => switchSection("blogs", "list")}
               className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
-                mode === "create"
+                section === "blogs" && mode === "list"
+                  ? "bg-[var(--primary-color)] text-white font-medium"
+                  : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <BookOpen className="h-4 w-4 shrink-0" />
+              <span>SEO Blogs ({blogs.length})</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => switchSection("projects", "create")}
+              className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
+                section === "projects" && mode === "create"
                   ? "bg-[var(--primary-color)] text-white font-medium"
                   : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
               }`}
             >
               <Plus className="h-4 w-4 shrink-0" />
-              <span>Add Project</span>
+              <span>New Project</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => switchSection("blogs", "create")}
+              className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
+                section === "blogs" && mode === "create"
+                  ? "bg-[var(--primary-color)] text-white font-medium"
+                  : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <Plus className="h-4 w-4 shrink-0" />
+              <span>New SEO Blog</span>
             </button>
 
             <Link
-              href="/projects"
+              href={section === "blogs" ? "/blog" : "/projects"}
               className="flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-white/75 hover:bg-white/5 hover:text-white no-underline transition-colors shrink-0"
             >
               <ExternalLink className="h-4 w-4 shrink-0" />
@@ -345,7 +566,7 @@ export function AdminDashboard() {
               MongoDB Connected
             </div>
             <div className="text-[13px] text-white/85 leading-snug">
-              Mongoose Live · Local /uploads Storage (R2 Ready)
+              Projects + SEO Blogs Live · Local /uploads Storage
             </div>
           </div>
 
@@ -410,276 +631,578 @@ export function AdminDashboard() {
             )}
           </AnimatePresence>
 
-          {mode === "list" ? (
-            <div className="space-y-8">
-              {/* Header */}
-              <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-                <div>
-                  <Reveal variant="fadeInUp">
-                    <div className="subtitle">Intrio Studio CMS</div>
-                    <h1 className="text-[36px] md:text-[52px] leading-[1] mb-2">
-                      Project Portfolio
-                    </h1>
-                    <p className="mb-0">
-                      Create, curate, and publish dynamic interior design case studies in MongoDB.
-                    </p>
-                  </Reveal>
-                </div>
+          {/* ANALYTICS SECTION */}
+          {section === "analytics" && <AnalyticsDashboard />}
 
-                <FxButton
-                  label="Add New Project"
-                  arrow
-                  onClick={() => {
-                    setEditingId(null);
-                    setApiError(null);
-                    setMode("create");
-                  }}
-                />
-              </div>
-
-              {/* Architectural Stats Grid */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                {[
-                  { label: "Total Projects", value: stats.total },
-                  { label: "Published Live", value: stats.published },
-                  { label: "Drafts", value: stats.drafts },
-                  { label: "Gallery Images", value: stats.gallery },
-                ].map((stat, idx) => (
-                  <Reveal key={stat.label} variant="fadeInUp" delay={idx * 0.08}>
-                    <div className="bg-[var(--bg-light)] border border-black/10 p-6">
-                      <div className="text-[34px] leading-none text-[var(--heading-font-color)] mb-2">
-                        {String(stat.value).padStart(2, "0")}
-                      </div>
-                      <div className="text-[13px] uppercase tracking-wider text-[var(--body-font-color)]">
-                        {stat.label}
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-
-              {/* Search, Filter & Reset Controls */}
-              <div className="bg-[var(--bg-light)] border border-black/10 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
-                <div className="flex flex-wrap items-center gap-2">
-                  {(["all", "published", "draft"] as FilterStatus[]).map((status) => (
-                    <button
-                      key={status}
-                      type="button"
-                      onClick={() => setStatusFilter(status)}
-                      className={`px-4 py-2 text-[13px] uppercase tracking-wider transition-colors cursor-pointer border-0 ${
-                        statusFilter === status
-                          ? "bg-[var(--primary-color)] text-white font-medium"
-                          : "bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10"
-                      }`}
-                    >
-                      {status}
-                    </button>
-                  ))}
-                </div>
-
-                <div className="flex flex-wrap items-center gap-3">
-                  <div className="relative flex-1 sm:w-[260px]">
-                    <Search className="h-4 w-4 text-[var(--primary-color)] absolute left-3 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="text"
-                      value={search}
-                      onChange={(e) => setSearch(e.target.value)}
-                      placeholder="Search title, slug, tag..."
-                      className="w-full pl-9 pr-3 py-2 bg-white border border-black/15 text-[14px] text-[var(--heading-font-color)] outline-none focus:border-[var(--primary-color)]"
-                    />
+          {/* PROJECTS SECTION */}
+          {section === "projects" &&
+            (mode === "list" ? (
+              <div className="space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <Reveal variant="fadeInUp">
+                      <div className="subtitle">Intrio Studio CMS</div>
+                      <h1 className="text-[36px] md:text-[52px] leading-[1] mb-2">
+                        Project Portfolio
+                      </h1>
+                      <p className="mb-0">
+                        Create, curate, and publish dynamic interior design case studies in MongoDB.
+                      </p>
+                    </Reveal>
                   </div>
 
-                  {confirmReset ? (
-                    <div className="flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => void handleReset()}
-                        className="px-3 py-2 bg-red-700 text-white text-[12px] uppercase tracking-wider cursor-pointer border-0"
-                      >
-                        Confirm Reset
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setConfirmReset(false)}
-                        className="px-3 py-2 bg-black/10 text-[var(--heading-font-color)] text-[12px] uppercase tracking-wider cursor-pointer border-0"
-                      >
-                        Cancel
-                      </button>
-                    </div>
-                  ) : (
-                    <button
-                      type="button"
-                      onClick={() => setConfirmReset(true)}
-                      className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-black/5 text-[var(--heading-font-color)] hover:bg-[var(--bg-dark-1)] hover:text-white text-[12px] uppercase tracking-wider transition-colors cursor-pointer border-0"
-                    >
-                      <RotateCcw className="h-3.5 w-3.5" />
-                      <span>Reset Demo</span>
-                    </button>
-                  )}
-                </div>
-              </div>
-
-              {/* Projects Grid */}
-              {filteredProjects.length === 0 ? (
-                <div className="bg-[var(--bg-light)] border border-black/10 p-12 text-center">
-                  <h3 className="mb-2">No Projects Found</h3>
-                  <p className="mb-6">
-                    Try adjusting your search query or create a new interior design project.
-                  </p>
                   <FxButton
-                    label="Create Project"
+                    label="Add New Project"
+                    arrow
                     onClick={() => {
                       setEditingId(null);
+                      setApiError(null);
                       setMode("create");
                     }}
                   />
                 </div>
-              ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  {filteredProjects.map((project) => (
-                    <div
-                      key={project.id}
-                      className="bg-[var(--bg-light)] border border-black/10 overflow-hidden flex flex-col justify-between"
-                    >
-                      <div>
-                        <div className="hover relative overflow-hidden bg-[var(--bg-dark-1)]">
-                          <img
-                            src={project.image || "/images/projects-wide/1.webp"}
-                            alt={project.title}
-                            className="w-full h-[240px] object-cover hover-scale-1-1 block"
-                          />
-                          <div className="gradient-edge-bottom h-1/2" />
-                          <div className="absolute top-4 left-4 z-[2] flex items-center gap-2">
-                            <span
-                              className={`px-3 py-1 text-[11px] uppercase tracking-widest font-semibold ${
-                                project.published
-                                  ? "bg-[var(--primary-color)] text-white"
-                                  : "bg-[var(--bg-dark-1)]/90 text-white/80"
-                              }`}
-                            >
-                              {project.published ? "Live" : "Draft"}
-                            </span>
-                          </div>
-                          <div className="absolute bottom-4 left-4 right-4 z-[2] text-white">
-                            <div className="text-[12px] text-white/75 mb-1">
-                              /projects/{project.slug}
-                            </div>
-                            <h3 className="text-[22px] leading-[1.2] text-white mb-0">
-                              {project.title}
-                            </h3>
-                          </div>
-                        </div>
 
-                        <div className="p-6">
-                          <div className="flex flex-wrap gap-1.5 mb-3">
-                            {project.tags.map((tag) => (
-                              <span
-                                key={tag}
-                                className="px-2.5 py-1 bg-[var(--bg-default)] text-[12px] text-[var(--heading-font-color)]"
-                              >
-                                {tag}
-                              </span>
-                            ))}
-                          </div>
-                          <div className="text-[14px] text-[var(--body-font-color)] flex flex-wrap gap-x-4 gap-y-1">
-                            <span>{project.location}</span>
-                            <span>•</span>
-                            <span>{project.year}</span>
-                            <span>•</span>
-                            <span>{project.gallery.length} Gallery Photos</span>
-                          </div>
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { label: "Total Projects", value: projectStats.total },
+                    { label: "Published Live", value: projectStats.published },
+                    { label: "Drafts", value: projectStats.drafts },
+                    { label: "Gallery Images", value: projectStats.gallery },
+                  ].map((stat, idx) => (
+                    <Reveal key={stat.label} variant="fadeInUp" delay={idx * 0.08}>
+                      <div className="bg-[var(--bg-light)] border border-black/10 p-6">
+                        <div className="text-[34px] leading-none text-[var(--heading-font-color)] mb-2">
+                          {String(stat.value).padStart(2, "0")}
+                        </div>
+                        <div className="text-[13px] uppercase tracking-wider text-[var(--body-font-color)]">
+                          {stat.label}
                         </div>
                       </div>
-
-                      {/* Card Action Footer */}
-                      <div className="px-6 py-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-default)]/40">
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              setEditingId(project.id);
-                              setApiError(null);
-                              setMode("edit");
-                            }}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-dark-1)] text-white text-[12px] uppercase tracking-wider hover:bg-[var(--primary-color)] transition-colors cursor-pointer border-0"
-                          >
-                            <Pencil className="h-3.5 w-3.5" />
-                            <span>Edit</span>
-                          </button>
-
-                          <Link
-                            href={`/projects/${project.slug}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10 text-[12px] uppercase tracking-wider no-underline transition-colors"
-                          >
-                            <ExternalLink className="h-3.5 w-3.5" />
-                            <span>Preview</span>
-                          </Link>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => void handleTogglePublished(project)}
-                            title={project.published ? "Move to Draft" : "Publish Live"}
-                            className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10 text-[12px] uppercase tracking-wider cursor-pointer border-0"
-                          >
-                            {project.published ? (
-                              <EyeOff className="h-3.5 w-3.5" />
-                            ) : (
-                              <Eye className="h-3.5 w-3.5" />
-                            )}
-                            <span>{project.published ? "Hide" : "Publish"}</span>
-                          </button>
-
-                          {confirmDeleteId === project.id ? (
-                            <div className="flex items-center gap-1">
-                              <button
-                                type="button"
-                                onClick={() => void handleDelete(project)}
-                                className="px-2.5 py-1.5 bg-red-700 text-white text-[12px] uppercase tracking-wider cursor-pointer border-0"
-                              >
-                                Confirm
-                              </button>
-                              <button
-                                type="button"
-                                onClick={() => setConfirmDeleteId(null)}
-                                className="px-2 py-1.5 bg-black/10 text-[var(--heading-font-color)] text-[12px] uppercase tracking-wider cursor-pointer border-0"
-                              >
-                                No
-                              </button>
-                            </div>
-                          ) : (
-                            <button
-                              type="button"
-                              onClick={() => setConfirmDeleteId(project.id)}
-                              aria-label={`Delete ${project.title}`}
-                              className="p-1.5 bg-black/5 text-red-700 hover:bg-red-700 hover:text-white transition-colors cursor-pointer border-0"
-                            >
-                              <Trash2 className="h-3.5 w-3.5" />
-                            </button>
-                          )}
-                        </div>
-                      </div>
-                    </div>
+                    </Reveal>
                   ))}
                 </div>
-              )}
-            </div>
-          ) : (
-            <ProjectEditor
-              key={editingProject?.id ?? "new-project"}
-              initialProject={mode === "edit" ? editingProject : undefined}
-              existingSlugs={projects.map((p) => ({ id: p.id, slug: p.slug }))}
-              saving={saving}
-              serverError={apiError}
-              onSave={handleSave}
-              onCancel={() => {
-                setMode("list");
-                setEditingId(null);
-                setApiError(null);
-              }}
-            />
-          )}
+
+                {/* Controls */}
+                <div className="bg-[var(--bg-light)] border border-black/10 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(["all", "published", "draft"] as FilterStatus[]).map((status) => (
+                      <button
+                        key={status}
+                        type="button"
+                        onClick={() => setStatusFilter(status)}
+                        className={`px-4 py-2 text-[13px] uppercase tracking-wider transition-colors cursor-pointer border-0 ${
+                          statusFilter === status
+                            ? "bg-[var(--primary-color)] text-white font-medium"
+                            : "bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10"
+                        }`}
+                      >
+                        {status}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="relative flex-1 sm:w-[260px]">
+                      <Search className="h-4 w-4 text-[var(--primary-color)] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Search title, slug, tag..."
+                        className="w-full pl-9 pr-3 py-2 bg-white border border-black/15 text-[14px] text-[var(--heading-font-color)] outline-none focus:border-[var(--primary-color)]"
+                      />
+                    </div>
+
+                    {confirmReset ? (
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void handleResetProjects()}
+                          className="px-3 py-2 bg-red-700 text-white text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                        >
+                          Confirm Reset
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmReset(false)}
+                          className="px-3 py-2 bg-black/10 text-[var(--heading-font-color)] text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmReset(true)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-black/5 text-[var(--heading-font-color)] hover:bg-[var(--bg-dark-1)] hover:text-white text-[12px] uppercase tracking-wider transition-colors cursor-pointer border-0"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>Reset Demo</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Projects Grid */}
+                {filteredProjects.length === 0 ? (
+                  <div className="bg-[var(--bg-light)] border border-black/10 p-12 text-center">
+                    <h3 className="mb-2">No Projects Found</h3>
+                    <p className="mb-6">
+                      Try adjusting your search query or create a new interior design project.
+                    </p>
+                    <FxButton
+                      label="Create Project"
+                      onClick={() => {
+                        setEditingId(null);
+                        setMode("create");
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {filteredProjects.map((project) => (
+                      <div
+                        key={project.id}
+                        className="bg-[var(--bg-light)] border border-black/10 overflow-hidden flex flex-col justify-between"
+                      >
+                        <div>
+                          <div className="hover relative overflow-hidden bg-[var(--bg-dark-1)]">
+                            <Image
+                              src={project.image || "/images/projects-wide/1.webp"}
+                              alt={project.title}
+                              width={800}
+                              height={480}
+                              className="w-full h-[240px] object-cover hover-scale-1-1 block"
+                            />
+                            <div className="gradient-edge-bottom h-1/2" />
+                            <div className="absolute top-4 left-4 z-[2] flex items-center gap-2">
+                              <span
+                                className={`px-3 py-1 text-[11px] uppercase tracking-widest font-semibold ${
+                                  project.published
+                                    ? "bg-[var(--primary-color)] text-white"
+                                    : "bg-[var(--bg-dark-1)]/90 text-white/80"
+                                }`}
+                              >
+                                {project.published ? "Live" : "Draft"}
+                              </span>
+                            </div>
+                            <div className="absolute bottom-4 left-4 right-4 z-[2] text-white">
+                              <div className="text-[12px] text-white/75 mb-1">
+                                /projects/{project.slug}
+                              </div>
+                              <h3 className="text-[22px] leading-[1.2] text-white mb-0">
+                                {project.title}
+                              </h3>
+                            </div>
+                          </div>
+
+                          <div className="p-6">
+                            <div className="flex flex-wrap gap-1.5 mb-3">
+                              {project.tags.map((tag) => (
+                                <span
+                                  key={tag}
+                                  className="px-2.5 py-1 bg-[var(--bg-default)] text-[12px] text-[var(--heading-font-color)]"
+                                >
+                                  {tag}
+                                </span>
+                              ))}
+                            </div>
+                            <div className="text-[14px] text-[var(--body-font-color)] flex flex-wrap gap-x-4 gap-y-1">
+                              <span>{project.location}</span>
+                              <span>•</span>
+                              <span>{project.year}</span>
+                              <span>•</span>
+                              <span>{project.gallery.length} Gallery Photos</span>
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="px-6 py-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-default)]/40">
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => {
+                                setEditingId(project.id);
+                                setApiError(null);
+                                setMode("edit");
+                              }}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-dark-1)] text-white text-[12px] uppercase tracking-wider hover:bg-[var(--primary-color)] transition-colors cursor-pointer border-0"
+                            >
+                              <Pencil className="h-3.5 w-3.5" />
+                              <span>Edit</span>
+                            </button>
+
+                            <Link
+                              href={`/projects/${project.slug}`}
+                              className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10 text-[12px] uppercase tracking-wider no-underline transition-colors"
+                            >
+                              <ExternalLink className="h-3.5 w-3.5" />
+                              <span>Preview</span>
+                            </Link>
+                          </div>
+
+                          <div className="flex items-center gap-2">
+                            <button
+                              type="button"
+                              onClick={() => void handleToggleProject(project)}
+                              title={project.published ? "Move to Draft" : "Publish Live"}
+                              className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10 text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                            >
+                              {project.published ? (
+                                <EyeOff className="h-3.5 w-3.5" />
+                              ) : (
+                                <Eye className="h-3.5 w-3.5" />
+                              )}
+                              <span>{project.published ? "Hide" : "Publish"}</span>
+                            </button>
+
+                            {confirmDeleteId === project.id ? (
+                              <div className="flex items-center gap-1">
+                                <button
+                                  type="button"
+                                  onClick={() => void handleDeleteProject(project)}
+                                  className="px-2.5 py-1.5 bg-red-700 text-white text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                                >
+                                  Confirm
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteId(null)}
+                                  className="px-2 py-1.5 bg-black/10 text-[var(--heading-font-color)] text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                                >
+                                  No
+                                </button>
+                              </div>
+                            ) : (
+                              <button
+                                type="button"
+                                onClick={() => setConfirmDeleteId(project.id)}
+                                aria-label={`Delete ${project.title}`}
+                                className="p-1.5 bg-black/5 text-red-700 hover:bg-red-700 hover:text-white transition-colors cursor-pointer border-0"
+                              >
+                                <Trash2 className="h-3.5 w-3.5" />
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <ProjectEditor
+                key={editingProject?.id ?? "new-project"}
+                initialProject={mode === "edit" ? editingProject : undefined}
+                existingSlugs={projects.map((p) => ({ id: p.id, slug: p.slug }))}
+                saving={saving}
+                serverError={apiError}
+                onSave={handleSaveProject}
+                onCancel={() => {
+                  setMode("list");
+                  setEditingId(null);
+                  setApiError(null);
+                }}
+              />
+            ))}
+
+          {/* BLOGS SECTION */}
+          {section === "blogs" &&
+            (mode === "list" ? (
+              <div className="space-y-8">
+                <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                  <div>
+                    <Reveal variant="fadeInUp">
+                      <div className="subtitle">Editorial &amp; Search Growth</div>
+                      <h1 className="text-[36px] md:text-[52px] leading-[1] mb-2">
+                        SEO Blog Manager
+                      </h1>
+                      <p className="mb-0">
+                        Write keyword-optimized articles with structured H2s, FAQs, and live SEO scoring.
+                      </p>
+                    </Reveal>
+                  </div>
+
+                  <FxButton
+                    label="Write New SEO Blog"
+                    arrow
+                    onClick={() => {
+                      setEditingId(null);
+                      setApiError(null);
+                      setMode("create");
+                    }}
+                  />
+                </div>
+
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+                  {[
+                    { label: "Total Articles", value: String(blogStats.total).padStart(2, "0") },
+                    { label: "Published Live", value: String(blogStats.published).padStart(2, "0") },
+                    { label: "Drafts", value: String(blogStats.drafts).padStart(2, "0") },
+                    { label: "Avg SEO Score", value: `${blogStats.avgSeo}/100` },
+                  ].map((stat, idx) => (
+                    <Reveal key={stat.label} variant="fadeInUp" delay={idx * 0.08}>
+                      <div className="bg-[var(--bg-light)] border border-black/10 p-6">
+                        <div className="text-[34px] leading-none text-[var(--heading-font-color)] mb-2">
+                          {stat.value}
+                        </div>
+                        <div className="text-[13px] uppercase tracking-wider text-[var(--body-font-color)]">
+                          {stat.label}
+                        </div>
+                      </div>
+                    </Reveal>
+                  ))}
+                </div>
+
+                {/* Controls */}
+                <div className="bg-[var(--bg-light)] border border-black/10 p-4 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+                  <div className="flex flex-wrap items-center gap-2">
+                    {(["all", "published", "draft"] as FilterStatus[]).map((status) => (
+                      <button
+                        key={status}
+                        type="button"
+                        onClick={() => setStatusFilter(status)}
+                        className={`px-4 py-2 text-[13px] uppercase tracking-wider transition-colors cursor-pointer border-0 ${
+                          statusFilter === status
+                            ? "bg-[var(--primary-color)] text-white font-medium"
+                            : "bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10"
+                        }`}
+                      >
+                        {status}
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-3">
+                    <div className="relative flex-1 sm:w-[260px]">
+                      <Search className="h-4 w-4 text-[var(--primary-color)] absolute left-3 top-1/2 -translate-y-1/2" />
+                      <input
+                        type="text"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="Search title, keyword, tag..."
+                        className="w-full pl-9 pr-3 py-2 bg-white border border-black/15 text-[14px] text-[var(--heading-font-color)] outline-none focus:border-[var(--primary-color)]"
+                      />
+                    </div>
+
+                    {confirmReset ? (
+                      <div className="flex items-center gap-2">
+                        <button
+                          type="button"
+                          onClick={() => void handleResetBlogs()}
+                          className="px-3 py-2 bg-red-700 text-white text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                        >
+                          Confirm Reset
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setConfirmReset(false)}
+                          className="px-3 py-2 bg-black/10 text-[var(--heading-font-color)] text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                        >
+                          Cancel
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => setConfirmReset(true)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-black/5 text-[var(--heading-font-color)] hover:bg-[var(--bg-dark-1)] hover:text-white text-[12px] uppercase tracking-wider transition-colors cursor-pointer border-0"
+                      >
+                        <RotateCcw className="h-3.5 w-3.5" />
+                        <span>Reset Demo</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+
+                {/* Blogs Grid */}
+                {filteredBlogs.length === 0 ? (
+                  <div className="bg-[var(--bg-light)] border border-black/10 p-12 text-center">
+                    <h3 className="mb-2">No Articles Found</h3>
+                    <p className="mb-6">
+                      Write a new SEO-optimized interior design article to rank for more keywords.
+                    </p>
+                    <FxButton
+                      label="Create SEO Blog"
+                      onClick={() => {
+                        setEditingId(null);
+                        setMode("create");
+                      }}
+                    />
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {filteredBlogs.map((blog) => {
+                      const seo = evaluateBlogSeo(blog);
+                      return (
+                        <div
+                          key={blog.id}
+                          className="bg-[var(--bg-light)] border border-black/10 overflow-hidden flex flex-col justify-between"
+                        >
+                          <div>
+                            <div className="hover relative overflow-hidden bg-[var(--bg-dark-1)]">
+                              <Image
+                                src={blog.image || "/images/blog/1.webp"}
+                                alt={blog.imageAlt || blog.title}
+                                width={800}
+                                height={480}
+                                className="w-full h-[220px] object-cover hover-scale-1-1 block"
+                              />
+                              <div className="gradient-edge-bottom h-2/3" />
+                              <div className="absolute top-4 left-4 right-4 z-[2] flex items-center justify-between gap-2">
+                                <div className="flex items-center gap-2">
+                                  <span
+                                    className={`px-3 py-1 text-[11px] uppercase tracking-widest font-semibold ${
+                                      blog.published
+                                        ? "bg-[var(--primary-color)] text-white"
+                                        : "bg-[var(--bg-dark-1)]/90 text-white/80"
+                                    }`}
+                                  >
+                                    {blog.published ? "Live" : "Draft"}
+                                  </span>
+                                  {blog.noIndex && (
+                                    <span className="px-2.5 py-1 text-[11px] uppercase tracking-wider bg-amber-700 text-white font-semibold">
+                                      NoIndex
+                                    </span>
+                                  )}
+                                </div>
+                                <span
+                                  className={`px-2.5 py-1 text-[11px] uppercase tracking-wider font-semibold ${
+                                    seo.score >= 80
+                                      ? "bg-emerald-700 text-white"
+                                      : seo.score >= 50
+                                      ? "bg-[var(--bg-dark-1)] text-white"
+                                      : "bg-red-800 text-white"
+                                  }`}
+                                >
+                                  SEO {seo.score}/100
+                                </span>
+                              </div>
+                              <div className="absolute bottom-4 left-4 right-4 z-[2] text-white">
+                                <div className="text-[12px] text-white/75 mb-1">
+                                  /blog/{blog.slug}
+                                </div>
+                                <h3 className="text-[20px] leading-[1.2] text-white mb-0">
+                                  {blog.title}
+                                </h3>
+                              </div>
+                            </div>
+
+                            <div className="p-6">
+                              {blog.focusKeyword && (
+                                <div className="text-[12px] uppercase tracking-wider text-[var(--primary-color)] font-semibold mb-2">
+                                  Keyword: {blog.focusKeyword}
+                                </div>
+                              )}
+                              <div className="flex flex-wrap gap-1.5 mb-3">
+                                {blog.tags.map((tag) => (
+                                  <span
+                                    key={tag}
+                                    className="px-2.5 py-1 bg-[var(--bg-default)] text-[12px] text-[var(--heading-font-color)]"
+                                  >
+                                    {tag}
+                                  </span>
+                                ))}
+                              </div>
+                              <div className="text-[14px] text-[var(--body-font-color)] flex flex-wrap gap-x-4 gap-y-1">
+                                <span>{blog.author}</span>
+                                <span>•</span>
+                                <span>{blog.date}</span>
+                                <span>•</span>
+                                <span>{seo.wordCount} words</span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="px-6 py-4 border-t border-black/10 flex flex-wrap items-center justify-between gap-2 bg-[var(--bg-default)]/40">
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => {
+                                  setEditingId(blog.id);
+                                  setApiError(null);
+                                  setMode("edit");
+                                }}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-[var(--bg-dark-1)] text-white text-[12px] uppercase tracking-wider hover:bg-[var(--primary-color)] transition-colors cursor-pointer border-0"
+                              >
+                                <Pencil className="h-3.5 w-3.5" />
+                                <span>Edit SEO</span>
+                              </button>
+
+                              <Link
+                                href={`/blog/${blog.slug}`}
+                                className="inline-flex items-center gap-1.5 px-3 py-1.5 bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10 text-[12px] uppercase tracking-wider no-underline transition-colors"
+                              >
+                                <ExternalLink className="h-3.5 w-3.5" />
+                                <span>Read</span>
+                              </Link>
+                            </div>
+
+                            <div className="flex items-center gap-2">
+                              <button
+                                type="button"
+                                onClick={() => void handleToggleBlog(blog)}
+                                title={blog.published ? "Move to Draft" : "Publish Live"}
+                                className="inline-flex items-center gap-1 px-2.5 py-1.5 bg-black/5 text-[var(--heading-font-color)] hover:bg-black/10 text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                              >
+                                {blog.published ? (
+                                  <EyeOff className="h-3.5 w-3.5" />
+                                ) : (
+                                  <Eye className="h-3.5 w-3.5" />
+                                )}
+                                <span>{blog.published ? "Hide" : "Publish"}</span>
+                              </button>
+
+                              {confirmDeleteId === blog.id ? (
+                                <div className="flex items-center gap-1">
+                                  <button
+                                    type="button"
+                                    onClick={() => void handleDeleteBlog(blog)}
+                                    className="px-2.5 py-1.5 bg-red-700 text-white text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                                  >
+                                    Confirm
+                                  </button>
+                                  <button
+                                    type="button"
+                                    onClick={() => setConfirmDeleteId(null)}
+                                    className="px-2 py-1.5 bg-black/10 text-[var(--heading-font-color)] text-[12px] uppercase tracking-wider cursor-pointer border-0"
+                                  >
+                                    No
+                                  </button>
+                                </div>
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => setConfirmDeleteId(blog.id)}
+                                  aria-label={`Delete ${blog.title}`}
+                                  className="p-1.5 bg-black/5 text-red-700 hover:bg-red-700 hover:text-white transition-colors cursor-pointer border-0"
+                                >
+                                  <Trash2 className="h-3.5 w-3.5" />
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            ) : (
+              <BlogEditor
+                key={editingBlog?.id ?? "new-blog"}
+                initialBlog={mode === "edit" ? editingBlog : undefined}
+                existingSlugs={blogs.map((b) => ({ id: b.id, slug: b.slug }))}
+                saving={saving}
+                serverError={apiError}
+                onSave={handleSaveBlog}
+                onCancel={() => {
+                  setMode("list");
+                  setEditingId(null);
+                  setApiError(null);
+                }}
+              />
+            ))}
         </div>
       </main>
     </div>

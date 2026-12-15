@@ -1,7 +1,10 @@
 import bcrypt from "bcryptjs";
+import { blogPosts, initialComments } from "@/data/blog";
 import { defaultProjects } from "@/data/projects";
 import { connectDB } from "@/lib/db";
 import { AdminUserModel } from "@/models/AdminUser";
+import { BlogCommentModel } from "@/models/BlogComment";
+import { BlogPostModel } from "@/models/BlogPost";
 import { ProjectModel } from "@/models/Project";
 
 declare global {
@@ -20,6 +23,31 @@ async function runSeed(): Promise<void> {
       return rest;
     });
     await ProjectModel.insertMany(docs, { ordered: false }).catch(() => {});
+  }
+
+  const blogCount = await BlogPostModel.estimatedDocumentCount();
+  if (blogCount === 0) {
+    const docs = blogPosts.map((post) => {
+      const { id: _id, updatedAt: _updatedAt, ...rest } = post;
+      void _id;
+      void _updatedAt;
+      return rest;
+    });
+    await BlogPostModel.insertMany(docs, { ordered: false }).catch(() => {});
+  }
+
+  const commentCount = await BlogCommentModel.estimatedDocumentCount();
+  if (commentCount === 0) {
+    const commentDocs = initialComments.map((c) => ({
+      blogSlug: c.blogSlug || "smart-layout-planning",
+      name: c.name,
+      email: "reader@intrio.com",
+      avatar: c.avatar,
+      text: c.text,
+    }));
+    await BlogCommentModel.insertMany(commentDocs, { ordered: false }).catch(
+      () => {}
+    );
   }
 
   const adminCount = await AdminUserModel.estimatedDocumentCount();

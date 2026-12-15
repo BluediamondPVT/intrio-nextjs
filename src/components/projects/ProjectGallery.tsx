@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import Image from "next/image";
 import { useEffect, useState } from "react";
 
 const fallbackGallery = [
@@ -52,9 +53,12 @@ export function ProjectGallery({
                 View
               </div>
               <div className="absolute inset-0 bg-black/50 hover-op-1 z-[2]" />
-              <img
+              <Image
                 src={src}
                 alt={`${projectTitle} detail ${idx + 1}`}
+                width={800}
+                height={600}
+                sizes="(max-width: 1024px) 100vw, 33vw"
                 className="w-full h-auto aspect-[4/3] object-cover hover-scale-1-2 block"
               />
             </div>
@@ -97,11 +101,13 @@ export function ProjectGallery({
               <ChevronLeft className="h-9 w-9" />
             </button>
 
-            <img
+            <Image
               src={galleryImages[activeIndex]}
               alt={`${projectTitle} enlarged view ${activeIndex + 1}`}
+              width={1400}
+              height={1050}
               onClick={(e) => e.stopPropagation()}
-              className="max-h-[85vh] max-w-[90vw] object-contain"
+              className="max-h-[85vh] max-w-[90vw] w-auto h-auto object-contain"
             />
 
             <button

@@ -1,8 +1,19 @@
-import { BlogCard } from "@/components/common/BlogCard";
+import type { Metadata } from "next";
+import { Suspense } from "react";
+import { BlogGrid } from "@/components/blog/BlogGrid";
 import { PageBanner } from "@/components/common/PageBanner";
-import { blogPosts } from "@/data/blog";
+import { getPublishedBlogsCached } from "@/lib/blogsRepo";
 
-export default function BlogPage() {
+export const metadata: Metadata = {
+  title: "Interior Design Blog & Insights",
+  description:
+    "Explore expert interior design guides on layout planning, lighting, color palettes, materials, and space optimization by Intrio.",
+  alternates: { canonical: "/blog" },
+};
+
+export default async function BlogPage() {
+  const posts = await getPublishedBlogsCached();
+
   return (
     <main>
       <PageBanner
@@ -13,11 +24,9 @@ export default function BlogPage() {
 
       <section className="intrio-section">
         <div className="container-intrio">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 gap-y-12">
-            {blogPosts.map((post) => (
-              <BlogCard key={post.slug} post={post} imageReveal="scaleIn" />
-            ))}
-          </div>
+          <Suspense fallback={<div className="py-12">Loading articles...</div>}>
+            <BlogGrid posts={posts} />
+          </Suspense>
         </div>
       </section>
     </main>

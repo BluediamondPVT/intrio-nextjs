@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowLeft, Eye, EyeOff, Lock, Mail, Sparkles } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, type FormEvent } from "react";
@@ -105,9 +106,11 @@ export function LoginView() {
         {/* Top Brand Row */}
         <div className="relative z-[2] flex items-center justify-between gap-4">
           <Link href="/" className="inline-block">
-            <img
+            <Image
               src="/images/logo-white.webp"
               alt="Intrio"
+              width={140}
+              height={38}
               className="w-[140px] h-auto"
             />
           </Link>

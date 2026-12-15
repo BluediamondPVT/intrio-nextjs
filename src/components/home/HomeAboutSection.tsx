@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 
@@ -17,9 +18,12 @@ export function HomeAboutSection() {
             <Reveal variant="zoomIn">
               <div className="relative overflow-hidden">
                 <Reveal variant="scaleIn">
-                  <img
+                  <Image
                     src="/images/misc/s1.webp"
                     alt="Intrio interior design"
+                    width={800}
+                    height={1000}
+                    sizes="(max-width: 768px) 100vw, 33vw"
                     className="w-full h-auto block"
                   />
                 </Reveal>
@@ -45,9 +49,11 @@ export function HomeAboutSection() {
             </Reveal>
             <Reveal variant="fadeInRight" delay={0.6}>
               <div className="text-right">
-                <img
+                <Image
                   src="/images/misc/signature.webp"
                   alt="John Smith Signature"
+                  width={150}
+                  height={60}
                   className="w-[150px] h-auto ml-auto mb-2"
                 />
                 <h3 className="hs-5 mb-0">John Smith</h3>

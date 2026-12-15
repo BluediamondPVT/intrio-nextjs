@@ -1,6 +1,7 @@
 "use client";
 
 import { motion, useScroll, useTransform } from "framer-motion";
+import Image from "next/image";
 import "swiper/css";
 import "swiper/css/effect-creative";
 import { Autoplay, EffectCreative } from "swiper/modules";
@@ -33,16 +34,14 @@ export function HeroSlider() {
         <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full z-[2]">
           <div className="container-intrio">
             <div className="w-full">
-              <div className="text-left">
+              <h1 className="fs-sm-10vw mb-6">
                 <Reveal variant="fadeInLeft">
-                  <h1 className="fs-sm-10vw mb-0">Inspired Spaces</h1>
+                  <span className="block text-left">Inspired Spaces</span>
                 </Reveal>
-              </div>
-              <div className="lg:text-right">
                 <Reveal variant="fadeInRight" delay={0.2}>
-                  <h1 className="fs-sm-10vw mb-6">Elevated Living</h1>
+                  <span className="block lg:text-right">Elevated Living</span>
                 </Reveal>
-              </div>
+              </h1>
             </div>
 
             <div className="lg:ml-[8.333333%] lg:w-1/3">
@@ -99,22 +98,30 @@ export function HeroSlider() {
             >
               {slides.map((src, idx) => (
                 <SwiperSlide key={src} className="w-full h-full">
-                  <div
-                    className="w-full h-full bg-cover bg-center relative"
-                    style={{ backgroundImage: `url(${src})` }}
-                    aria-label={`Interior slide ${idx + 1}`}
-                  >
+                  <div className="w-full h-full relative">
+                    <Image
+                      src={src}
+                      alt={`Intrio luxury interior showcase ${idx + 1}`}
+                      fill
+                      priority={idx === 0}
+                      sizes="100vw"
+                      className="object-cover"
+                    />
                     <div className="sw-overlay opacity-50" />
                   </div>
                 </SwiperSlide>
               ))}
             </Swiper>
           ) : (
-            <div
-              className="w-full h-full bg-cover bg-center relative"
-              style={{ backgroundImage: `url(${slides[0]})` }}
-              aria-label="Interior slide 1"
-            >
+            <div className="w-full h-full relative">
+              <Image
+                src={slides[0]}
+                alt="Intrio luxury interior showcase 1"
+                fill
+                priority
+                sizes="100vw"
+                className="object-cover"
+              />
               <div className="sw-overlay opacity-50" />
             </div>
           )}
