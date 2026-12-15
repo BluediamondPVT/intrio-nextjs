@@ -1,0 +1,49 @@
+import Link from "next/link";
+import { PageBanner } from "@/components/common/PageBanner";
+import { Reveal } from "@/components/ui/Reveal";
+import { servicesGrid } from "@/data/services";
+
+export default function ServicesPage() {
+  return (
+    <main>
+      <PageBanner
+        title="Services"
+        crumb="Services"
+        description="We create inspiring interiors that combine comfort, functionality, and timeless design. Every space is thoughtfully tailored to reflect your lifestyle and needs."
+      />
+
+      <section className="intrio-section">
+        <div className="container-intrio">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {servicesGrid.map((service) => (
+              <div key={service.slug} className="hover relative overflow-hidden">
+                <Link href="/service-details" className="block relative text-white overflow-hidden">
+                  <img
+                    src="/images/misc/up-right-arrow.webp"
+                    alt=""
+                    className="absolute top-0 right-0 z-[2] w-[80px] p-5 hover-op-1"
+                  />
+                  <div className="absolute bottom-0 left-0 z-[4] p-6 pb-2">
+                    <Reveal variant="scaleInMask" delay={0.6}>
+                      <h2 className="fs-40 text-white mb-2">{service.title}</h2>
+                    </Reveal>
+                  </div>
+                  <div className="relative overflow-hidden">
+                    <Reveal variant="scaleIn" duration={1.5}>
+                      <img
+                        src={service.image}
+                        alt={service.title}
+                        className="w-full h-auto hover-scale-1-2 block"
+                      />
+                    </Reveal>
+                  </div>
+                  <div className="gradient-edge-bottom h-[70%]" />
+                </Link>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

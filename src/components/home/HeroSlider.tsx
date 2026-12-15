@@ -1,0 +1,125 @@
+"use client";
+
+import { motion, useScroll, useTransform } from "framer-motion";
+import "swiper/css";
+import "swiper/css/effect-creative";
+import { Autoplay, EffectCreative } from "swiper/modules";
+import { Swiper, SwiperSlide } from "swiper/react";
+import { Reveal } from "@/components/ui/Reveal";
+import { useIsClient, useIsDesktop } from "@/hooks/useClientEnv";
+
+const slides = ["/images/slider/1.webp", "/images/slider-wide/2.webp"];
+
+const bottomHighlights = [
+  { text: "Functional Space Planning", delay: 0.8 },
+  { text: "Stylish Material Selection", delay: 1.0 },
+  { text: "Tailored Design Concepts", delay: 1.2 },
+];
+
+export function HeroSlider() {
+  const { scrollY } = useScroll();
+  const mounted = useIsClient();
+  const isDesktop = useIsDesktop();
+
+  const scale = useTransform(scrollY, [0, 800], [1, isDesktop ? 1.5 : 1]);
+
+  return (
+    <section
+      id="section-intro"
+      className="bg-[var(--bg-dark-1)] text-light relative overflow-hidden z-[1000] p-0"
+    >
+      <div className="min-h-[800px] relative">
+        {/* Main Hero Copy */}
+        <div className="absolute top-1/2 -translate-y-1/2 left-0 w-full z-[2]">
+          <div className="container-intrio">
+            <div className="w-full">
+              <div className="text-left">
+                <Reveal variant="fadeInLeft">
+                  <h1 className="fs-sm-10vw mb-0">Inspired Spaces</h1>
+                </Reveal>
+              </div>
+              <div className="lg:text-right">
+                <Reveal variant="fadeInRight" delay={0.2}>
+                  <h1 className="fs-sm-10vw mb-6">Elevated Living</h1>
+                </Reveal>
+              </div>
+            </div>
+
+            <div className="lg:ml-[8.333333%] lg:w-1/3">
+              <Reveal variant="fadeInLeft" delay={0.4}>
+                <p className="mb-0">
+                  We design refined interiors that blend comfort and style, creating spaces that
+                  feel inviting and functional while reflecting your personality with thoughtful
+                  details and timeless elegance.
+                </p>
+              </Reveal>
+            </div>
+          </div>
+        </div>
+
+        {/* Bottom 3 Highlights */}
+        <div className="hidden md:block absolute w-full bottom-0 left-0 z-[2] pb-6">
+          <div className="container-intrio">
+            <div className="flex justify-between">
+              {bottomHighlights.map((item) => (
+                <Reveal key={item.text} variant="fadeInRight" delay={item.delay}>
+                  <div>{item.text}</div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Background Swiper with Skrollr-parity Scroll Scale */}
+        <motion.div
+          style={{ scale }}
+          className="absolute inset-0 w-full h-full bg-[var(--bg-dark-1)] will-change-transform"
+        >
+          {mounted ? (
+            <Swiper
+              modules={[Autoplay, EffectCreative]}
+              autoplay={{ delay: 4000, disableOnInteraction: false }}
+              loop
+              spaceBetween={0}
+              effect="creative"
+              speed={1500}
+              creativeEffect={{
+                prev: {
+                  scale: 1.1,
+                  opacity: 0,
+                  translate: [0, 0, 0],
+                },
+                next: {
+                  scale: 1.3,
+                  opacity: 0,
+                  translate: [0, 0, 0],
+                },
+              }}
+              className="w-full h-full [&_.swiper-wrapper]:h-full"
+            >
+              {slides.map((src, idx) => (
+                <SwiperSlide key={src} className="w-full h-full">
+                  <div
+                    className="w-full h-full bg-cover bg-center relative"
+                    style={{ backgroundImage: `url(${src})` }}
+                    aria-label={`Interior slide ${idx + 1}`}
+                  >
+                    <div className="sw-overlay opacity-50" />
+                  </div>
+                </SwiperSlide>
+              ))}
+            </Swiper>
+          ) : (
+            <div
+              className="w-full h-full bg-cover bg-center relative"
+              style={{ backgroundImage: `url(${slides[0]})` }}
+              aria-label="Interior slide 1"
+            >
+              <div className="sw-overlay opacity-50" />
+            </div>
+          )}
+        </motion.div>
+      </div>
+    </section>
+  );
+}
