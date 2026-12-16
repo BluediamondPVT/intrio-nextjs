@@ -2,6 +2,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
+import { submitUrlsToIndexNow } from "@/lib/indexNow";
 import { serializeProject, type RawProjectLean } from "@/lib/projectsRepo";
 import { ensureSeeded } from "@/lib/seed";
 import { slugifyProjectTitle } from "@/lib/slug";
@@ -77,6 +78,7 @@ export async function POST(request: Request) {
       showcaseImage: String(
         body.showcaseImage || body.image || "/images/misc/s1.webp"
       ),
+      beforeImage: String(body.beforeImage || ""),
       introText: String(body.introText ?? ""),
       headline: String(body.headline || title),
       description: String(body.description ?? ""),
@@ -99,8 +101,18 @@ export async function POST(request: Request) {
     revalidatePath(`/projects/${slug}`);
     revalidatePath("/sitemap.xml");
 
+    const serialized = serializeProject(created.toObject() as RawProjectLean);
+    const indexNow = serialized.published
+      ? await submitUrlsToIndexNow([
+          "/",
+          "/projects",
+          `/projects/${slug}`,
+          "/sitemap.xml",
+        ])
+      : null;
+
     return NextResponse.json(
-      { project: serializeProject(created.toObject() as RawProjectLean) },
+      { project: serialized, indexNow },
       { status: 201 }
     );
   } catch (err) {

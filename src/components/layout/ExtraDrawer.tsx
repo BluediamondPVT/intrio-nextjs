@@ -8,18 +8,37 @@ import { useEffect, useRef, useState } from "react";
 import { SocialIcons } from "@/components/ui/SocialIcons";
 import { defaultProjects, type ProjectItem } from "@/data/projects";
 import { homeServices } from "@/data/services";
+import {
+  defaultStudioSettings,
+  type StudioSettingsData,
+} from "@/data/settings";
 
 interface ExtraDrawerProps {
   isOpen: boolean;
   onClose: () => void;
+  settings?: StudioSettingsData;
 }
 
-const drawerServices = homeServices.map((s) => ({
-  title: s.title,
-  href: `/services/${s.slug}`,
-}));
+const drawerServices = [
+  ...homeServices.map((s) => ({
+    title: s.title,
+    href: `/services/${s.slug}`,
+  })),
+  {
+    title: "Interior Cost Calculator",
+    href: "/cost-calculator",
+  },
+  {
+    title: "2026 Studio Lookbook PDF",
+    href: "/brochure",
+  },
+];
 
-export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
+export function ExtraDrawer({
+  isOpen,
+  onClose,
+  settings = defaultStudioSettings,
+}: ExtraDrawerProps) {
   const contentRef = useRef<HTMLDivElement>(null);
   const [projects, setProjects] = useState<ProjectItem[]>(defaultProjects);
 
@@ -166,15 +185,15 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
           <div className="space-y-2 text-white/85">
             <div className="flex items-center gap-2">
               <Clock className="h-4 w-4 text-[var(--primary-color)] shrink-0" />
-              <span>Monday - Saturday 08.00 - 18.00</span>
+              <span>{settings.hours}</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin className="h-4 w-4 text-[var(--primary-color)] shrink-0" />
-              <span>350 5th Ave, New York, NY 10118</span>
+              <span>{settings.address}</span>
             </div>
             <div className="flex items-center gap-2">
               <Mail className="h-4 w-4 text-[var(--primary-color)] shrink-0" />
-              <span>contact@intrio.com</span>
+              <span>{settings.email}</span>
             </div>
           </div>
 
@@ -188,7 +207,7 @@ export function ExtraDrawer({ isOpen, onClose }: ExtraDrawerProps) {
             reflects beauty, functionality, and attention to detail.
           </p>
 
-          <SocialIcons />
+          <SocialIcons social={settings.social} />
         </div>
       </aside>
     </>

@@ -3,6 +3,7 @@ import { revalidatePath, revalidateTag } from "next/cache";
 import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
+import { submitUrlsToIndexNow } from "@/lib/indexNow";
 import { serializeProject, type RawProjectLean } from "@/lib/projectsRepo";
 import { slugifyProjectTitle } from "@/lib/slug";
 import { ProjectModel } from "@/models/Project";
@@ -56,6 +57,7 @@ export async function PATCH(
       "image",
       "heroImage",
       "showcaseImage",
+      "beforeImage",
       "introText",
       "headline",
       "description",
@@ -103,7 +105,17 @@ export async function PATCH(
     revalidatePath(`/projects/${updated.slug}`);
     revalidatePath("/sitemap.xml");
 
-    return NextResponse.json({ project: serializeProject(updated) });
+    const serialized = serializeProject(updated);
+    const indexNow = serialized.published
+      ? await submitUrlsToIndexNow([
+          "/",
+          "/projects",
+          `/projects/${updated.slug}`,
+          "/sitemap.xml",
+        ])
+      : null;
+
+    return NextResponse.json({ project: serialized, indexNow });
   } catch (err) {
     console.error("[PATCH /api/projects/[id]]", err);
     return NextResponse.json(
@@ -143,6 +155,12 @@ export async function DELETE(
     revalidatePath("/projects");
     revalidatePath(`/projects/${deleted.slug}`);
     revalidatePath("/sitemap.xml");
+    void submitUrlsToIndexNow([
+      "/",
+      "/projects",
+      `/projects/${deleted.slug}`,
+      "/sitemap.xml",
+    ]);
 
     return NextResponse.json({ deleted: true, id });
   } catch (err) {

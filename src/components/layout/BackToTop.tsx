@@ -24,8 +24,8 @@ export function BackToTop() {
       type="button"
       onClick={scrollToTop}
       aria-label="Back to top"
-      className={`fixed right-[20px] z-[1020] flex h-[40px] w-[40px] items-center justify-center rounded-[30px] bg-[var(--primary-color)] text-white shadow-sm transition-all duration-300 hover:scale-110 cursor-pointer ${
-        show ? "bottom-[20px] opacity-100" : "-bottom-[40px] opacity-0 pointer-events-none"
+      className={`fixed right-[20px] z-[1020] flex h-[44px] w-[44px] items-center justify-center bg-[var(--bg-dark-2)] border border-white/15 text-white shadow-lg transition-all duration-300 hover:bg-[var(--primary-color)] cursor-pointer ${
+        show ? "bottom-[180px] opacity-100" : "bottom-[160px] opacity-0 pointer-events-none"
       }`}
     >
       <ChevronUp className="h-[18px] w-[18px]" strokeWidth={2.2} />

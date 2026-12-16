@@ -14,6 +14,7 @@ const ProjectSchema = new Schema(
     image: { type: String, default: "/images/projects-wide/1.webp" },
     heroImage: { type: String, default: "/images/slider/1.webp" },
     showcaseImage: { type: String, default: "/images/misc/s1.webp" },
+    beforeImage: { type: String, default: "" },
     introText: { type: String, default: "" },
     headline: { type: String, default: "" },
     description: { type: String, default: "" },

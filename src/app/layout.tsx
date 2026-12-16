@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { getStudioSettingsCached } from "@/lib/settingsRepo";
+import { getPublishedTestimonialsCached } from "@/lib/testimonialsRepo";
 import "./globals.css";
 
 const googleSans = Google_Sans({
@@ -13,7 +15,11 @@ const googleSans = Google_Sans({
   adjustFontFallback: false,
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+const siteUrl = (
+  process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+).replace(/\/$/, "");
+const googleVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || undefined;
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -34,7 +40,15 @@ export const metadata: Metadata = {
   ],
   alternates: {
     canonical: "/",
+    types: {
+      "application/rss+xml": [
+        { url: "/feed.xml", title: "Intrio Interior Design Blog & Portfolio RSS" },
+      ],
+    },
   },
+  ...(googleVerification
+    ? { verification: { google: googleVerification } }
+    : {}),
   openGraph: {
     type: "website",
     siteName: "Intrio — Interior Design",
@@ -65,11 +79,38 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const [settings, testimonials] = await Promise.all([
+    getStudioSettingsCached(),
+    getPublishedTestimonialsCached(),
+  ]);
+
+  const sameAs = [
+    settings.social.facebook,
+    settings.social.instagram,
+    settings.social.twitter,
+    settings.social.youtube,
+  ]
+    .map((u) => (u || "").trim())
+    .filter((u) => /^https?:\/\//i.test(u));
+
+  const reviewCount = testimonials.length;
+  const avgRating =
+    reviewCount > 0
+      ? Number(
+          (
+            testimonials.reduce(
+              (acc, t) => acc + Math.min(5, Math.max(1, t.rating ?? 5)),
+              0
+            ) / reviewCount
+          ).toFixed(1)
+        )
+      : 5;
+
   return (
     <html lang="en" className={googleSans.variable}>
       <body className="min-h-screen antialiased">
@@ -77,48 +118,68 @@ export default function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "InteriorDesigner",
-            name: "Intrio Interior Design",
+            name: `${settings.brandName} Interior Design`,
             url: siteUrl,
             logo: `${siteUrl}/images/logo.webp`,
             image: `${siteUrl}/images/slider/1.webp`,
             description:
               "Full-service residential and commercial interior design studio specializing in space planning, concept development, 3D rendering, and bespoke furnishings.",
-            telephone: "(212) 555-0134",
-            email: "contact@intrio.com",
+            telephone: settings.phoneDisplay,
+            email: settings.email,
+            priceRange: "$$ - $$$",
+            openingHours: settings.hours,
+            areaServed: [
+              "Thane",
+              "Thane West",
+              "Ghodbunder Road",
+              "Bhiwandi",
+              "Mumbai",
+              "Kalyan",
+            ],
+            ...(sameAs.length > 0 ? { sameAs } : {}),
             address: {
               "@type": "PostalAddress",
-              streetAddress: "350 5th Ave",
-              addressLocality: "New York",
-              addressRegion: "NY",
-              postalCode: "10118",
-              addressCountry: "US",
+              streetAddress: settings.address,
             },
-            openingHoursSpecification: {
-              "@type": "OpeningHoursSpecification",
-              dayOfWeek: [
-                "Monday",
-                "Tuesday",
-                "Wednesday",
-                "Thursday",
-                "Friday",
-                "Saturday",
-              ],
-              opens: "08:00",
-              closes: "18:00",
-            },
+            ...(reviewCount > 0
+              ? {
+                  aggregateRating: {
+                    "@type": "AggregateRating",
+                    ratingValue: String(avgRating),
+                    bestRating: "5",
+                    worstRating: "1",
+                    reviewCount: String(reviewCount),
+                  },
+                  review: testimonials.slice(0, 5).map((item) => ({
+                    "@type": "Review",
+                    author: {
+                      "@type": "Person",
+                      name: item.author,
+                    },
+                    reviewBody: item.quote,
+                    reviewRating: {
+                      "@type": "Rating",
+                      ratingValue: String(
+                        Math.min(5, Math.max(1, item.rating ?? 5))
+                      ),
+                      bestRating: "5",
+                      worstRating: "1",
+                    },
+                  })),
+                }
+              : {}),
           }}
         />
         <JsonLd
           data={{
             "@context": "https://schema.org",
             "@type": "WebSite",
-            name: "Intrio Interior Design",
+            name: `${settings.brandName} Interior Design`,
             url: siteUrl,
           }}
         />
-        <SiteShell>{children}</SiteShell>
+        <SiteShell settings={settings}>{children}</SiteShell>
       </body>
     </html>
   );
 }
-

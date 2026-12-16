@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { PageBanner } from "@/components/common/PageBanner";
 import { Reveal } from "@/components/ui/Reveal";
-import { servicesGrid } from "@/data/services";
+import { getPublishedServicesCached } from "@/lib/servicesRepo";
 
 export const metadata: Metadata = {
   title: "Interior Design Services",
@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   alternates: { canonical: "/services" },
 };
 
-export default function ServicesPage() {
+export default async function ServicesPage() {
+  const services = await getPublishedServicesCached();
   return (
     <main>
       <PageBanner
@@ -24,7 +25,7 @@ export default function ServicesPage() {
       <section className="intrio-section">
         <div className="container-intrio">
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {servicesGrid.map((service) => (
+            {services.map((service) => (
               <div key={service.slug} className="hover relative overflow-hidden">
                 <Link
                   href={`/services/${service.slug}`}

@@ -1,11 +1,15 @@
 import bcrypt from "bcryptjs";
 import { blogPosts, initialComments } from "@/data/blog";
 import { defaultProjects } from "@/data/projects";
+import { homeServices } from "@/data/services";
+import { testimonials } from "@/data/testimonials";
 import { connectDB } from "@/lib/db";
 import { AdminUserModel } from "@/models/AdminUser";
 import { BlogCommentModel } from "@/models/BlogComment";
 import { BlogPostModel } from "@/models/BlogPost";
 import { ProjectModel } from "@/models/Project";
+import { ServiceModel } from "@/models/Service";
+import { TestimonialModel } from "@/models/Testimonial";
 
 declare global {
   var __intrioSeedPromise: Promise<void> | undefined;
@@ -48,6 +52,45 @@ async function runSeed(): Promise<void> {
     await BlogCommentModel.insertMany(commentDocs, { ordered: false }).catch(
       () => {}
     );
+  }
+
+  const serviceCount = await ServiceModel.estimatedDocumentCount();
+  if (serviceCount === 0) {
+    const serviceDocs = homeServices.map((s, idx) => ({
+      slug: s.slug,
+      title: s.title,
+      image: s.image,
+      landscapeImage: s.landscapeImage,
+      shortDesc: s.shortDesc,
+      bannerDesc: s.bannerDesc,
+      whatWeDoHeading: s.whatWeDoHeading,
+      whatWeDoBody: s.whatWeDoBody,
+      highlights: s.highlights,
+      solutions: s.solutions,
+      whyChooseUs: s.whyChooseUs,
+      showcaseImage: s.showcaseImage,
+      metaTitle: s.metaTitle,
+      metaDescription: s.metaDescription,
+      published: true,
+      order: idx,
+    }));
+    await ServiceModel.insertMany(serviceDocs, { ordered: false }).catch(
+      () => {}
+    );
+  }
+
+  const testimonialCount = await TestimonialModel.estimatedDocumentCount();
+  if (testimonialCount === 0) {
+    const testimonialDocs = testimonials.map((t, idx) => ({
+      quote: t.quote,
+      author: t.author,
+      rating: 5,
+      published: true,
+      order: idx,
+    }));
+    await TestimonialModel.insertMany(testimonialDocs, {
+      ordered: false,
+    }).catch(() => {});
   }
 
   const adminCount = await AdminUserModel.estimatedDocumentCount();

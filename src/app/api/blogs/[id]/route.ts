@@ -4,6 +4,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { serializeBlogPost, type RawBlogLean } from "@/lib/blogsRepo";
 import { connectDB } from "@/lib/db";
+import { submitUrlsToIndexNow } from "@/lib/indexNow";
 import { slugifyProjectTitle } from "@/lib/slug";
 import { BlogPostModel } from "@/models/BlogPost";
 
@@ -121,7 +122,18 @@ export async function PATCH(
     revalidatePath(`/blog/${updated.slug}`);
     revalidatePath("/sitemap.xml");
 
-    return NextResponse.json({ blog: serializeBlogPost(updated) });
+    const serialized = serializeBlogPost(updated);
+    const indexNow =
+      serialized.published && !serialized.noIndex
+        ? await submitUrlsToIndexNow([
+            "/",
+            "/blog",
+            `/blog/${updated.slug}`,
+            "/sitemap.xml",
+          ])
+        : null;
+
+    return NextResponse.json({ blog: serialized, indexNow });
   } catch (err) {
     console.error("[PATCH /api/blogs/[id]]", err);
     return NextResponse.json(
@@ -161,6 +173,12 @@ export async function DELETE(
     revalidatePath("/blog");
     revalidatePath(`/blog/${deleted.slug}`);
     revalidatePath("/sitemap.xml");
+    void submitUrlsToIndexNow([
+      "/",
+      "/blog",
+      `/blog/${deleted.slug}`,
+      "/sitemap.xml",
+    ]);
 
     return NextResponse.json({ deleted: true, id });
   } catch (err) {

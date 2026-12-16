@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { SESSION_COOKIE_NAME, verifySessionToken } from "@/lib/auth";
 import { connectDB } from "@/lib/db";
 import { PageVisitModel } from "@/models/PageVisit";
+import { VisitorEventModel } from "@/models/VisitorEvent";
 
 function buildDateWindow(days: number): string[] {
   const keys: string[] = [];
@@ -22,7 +23,6 @@ export async function GET(request: NextRequest) {
   }
 
   try {
-
     const { searchParams } = new URL(request.url);
     const daysParam = Number(searchParams.get("days") || "14");
     const days = daysParam === 7 || daysParam === 30 ? daysParam : 14;
@@ -30,6 +30,7 @@ export async function GET(request: NextRequest) {
     const dateKeys = buildDateWindow(days);
     const startKey = dateKeys[0];
     const todayKey = dateKeys[dateKeys.length - 1];
+    const startDate = new Date(`${startKey}T00:00:00.000Z`);
 
     await connectDB();
 
@@ -41,6 +42,9 @@ export async function GET(request: NextRequest) {
       browsersAgg,
       osAgg,
       referrersAgg,
+      topClicksAgg,
+      scrollAgg,
+      avgDurationAgg,
       recentDocs,
       distinctVisitorsAll,
       distinctVisitorsToday,
@@ -110,6 +114,38 @@ export async function GET(request: NextRequest) {
         { $sort: { count: -1 } },
         { $limit: 6 },
       ]),
+      VisitorEventModel.aggregate([
+        {
+          $match: {
+            type: "click",
+            createdAt: { $gte: startDate },
+            label: { $ne: "" },
+          },
+        },
+        {
+          $group: {
+            _id: { label: "$label", target: "$target" },
+            count: { $sum: 1 },
+          },
+        },
+        { $sort: { count: -1 } },
+        { $limit: 8 },
+      ]),
+      VisitorEventModel.aggregate([
+        { $match: { type: "scroll", createdAt: { $gte: startDate } } },
+        { $group: { _id: "$depth", count: { $sum: 1 } } },
+        { $sort: { _id: 1 } },
+      ]),
+      VisitorEventModel.aggregate([
+        {
+          $match: {
+            type: "page_leave",
+            createdAt: { $gte: startDate },
+            durationSec: { $gt: 0 },
+          },
+        },
+        { $group: { _id: null, avgSec: { $avg: "$durationSec" } } },
+      ]),
       PageVisitModel.find({})
         .sort({ createdAt: -1 })
         .limit(60)
@@ -155,6 +191,10 @@ export async function GET(request: NextRequest) {
     const mobileShare =
       totalViewsRange > 0 ? Math.round((mobileCount / totalViewsRange) * 100) : 0;
 
+    const avgDurationSec = Math.round(
+      ((avgDurationAgg as Array<{ avgSec?: number }>)[0]?.avgSec ?? 0)
+    );
+
     const recentVisits = (
       recentDocs as Array<{
         _id: unknown;
@@ -176,7 +216,8 @@ export async function GET(request: NextRequest) {
       }>
     ).map((doc) => ({
       id: String(doc._id),
-      visitorId: doc.visitorId.slice(0, 8),
+      visitorId: doc.visitorId,
+      shortVisitorId: doc.visitorId.slice(0, 8),
       path: doc.path,
       ip: doc.ip,
       country: doc.country || "Unknown",
@@ -203,6 +244,7 @@ export async function GET(request: NextRequest) {
         todayViews: todayViewsCount,
         todayVisitors: distinctVisitorsToday.length,
         mobileShare,
+        avgDurationSec,
       },
       daily,
       topPages: (topPagesAgg as Array<{ _id: string; count: number }>).map(
@@ -229,6 +271,19 @@ export async function GET(request: NextRequest) {
       ),
       referrers: (referrersAgg as Array<{ _id: string; count: number }>).map(
         (r) => ({ name: r._id || "Direct", count: r.count })
+      ),
+      topClicks: (
+        topClicksAgg as Array<{
+          _id: { label?: string; target?: string };
+          count: number;
+        }>
+      ).map((c) => ({
+        label: c._id?.label || "Button",
+        target: c._id?.target || "",
+        count: c.count,
+      })),
+      scrollDepth: (scrollAgg as Array<{ _id: number; count: number }>).map(
+        (s) => ({ depth: s._id, count: s.count })
       ),
       recentVisits,
     });

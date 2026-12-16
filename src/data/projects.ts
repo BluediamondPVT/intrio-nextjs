@@ -10,6 +10,7 @@ export interface ProjectItem {
   image: string;
   heroImage: string;
   showcaseImage: string;
+  beforeImage?: string;
   introText: string;
   headline: string;
   description: string;

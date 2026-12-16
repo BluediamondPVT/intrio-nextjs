@@ -1,16 +1,18 @@
 import type { MetadataRoute } from "next";
-import { homeServices } from "@/data/services";
+import { cityLocations } from "@/data/locations";
 import { getPublishedBlogsCached } from "@/lib/blogsRepo";
 import { getPublishedProjectsCached } from "@/lib/projectsRepo";
+import { getPublishedServicesCached } from "@/lib/servicesRepo";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const siteUrl = (
     process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   ).replace(/\/$/, "");
 
-  const [projects, blogs] = await Promise.all([
+  const [projects, blogs, services] = await Promise.all([
     getPublishedProjectsCached(),
     getPublishedBlogsCached(),
+    getPublishedServicesCached(),
   ]);
   const now = new Date();
 
@@ -32,6 +34,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: now,
       changeFrequency: "monthly",
       priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/cost-calculator`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.9,
+    },
+    {
+      url: `${siteUrl}/brochure`,
+      lastModified: now,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${siteUrl}/projects`,
@@ -66,7 +80,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.85,
   }));
 
-  const serviceRoutes: MetadataRoute.Sitemap = homeServices.map((service) => ({
+  const serviceRoutes: MetadataRoute.Sitemap = services.map((service) => ({
     url: `${siteUrl}/services/${service.slug}`,
     lastModified: now,
     changeFrequency: "monthly",
@@ -82,5 +96,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.8,
     }));
 
-  return [...staticRoutes, ...projectRoutes, ...serviceRoutes, ...blogRoutes];
+  const locationRoutes: MetadataRoute.Sitemap = cityLocations.map((loc) => ({
+    url: `${siteUrl}/locations/${loc.slug}`,
+    lastModified: now,
+    changeFrequency: "monthly",
+    priority: 0.85,
+  }));
+
+  return [
+    ...staticRoutes,
+    ...projectRoutes,
+    ...serviceRoutes,
+    ...blogRoutes,
+    ...locationRoutes,
+  ];
 }

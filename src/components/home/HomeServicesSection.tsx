@@ -8,10 +8,15 @@ import type { Swiper as SwiperInstance } from "swiper";
 import "swiper/css";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Reveal } from "@/components/ui/Reveal";
-import { homeServices } from "@/data/services";
+import { homeServices, type ServiceItem } from "@/data/services";
 import { useIsClient } from "@/hooks/useClientEnv";
 
-export function HomeServicesSection() {
+export function HomeServicesSection({
+  services,
+}: {
+  services?: ServiceItem[];
+}) {
+  const list = services && services.length > 0 ? services : homeServices;
   const swiperRef = useRef<SwiperInstance | null>(null);
   const mounted = useIsClient();
 
@@ -72,7 +77,7 @@ export function HomeServicesSection() {
               1000: { slidesPerView: 4 },
             }}
           >
-            {homeServices.map((service) => (
+            {list.map((service) => (
               <SwiperSlide key={service.slug}>
                 <div className="hover relative overflow-hidden">
                   <Link
@@ -109,7 +114,7 @@ export function HomeServicesSection() {
           </Swiper>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-[30px]">
-            {homeServices.slice(0, 4).map((service) => (
+            {list.slice(0, 4).map((service) => (
               <div key={service.slug} className="hover relative overflow-hidden">
                 <Link
                   href={`/services/${service.slug}`}

@@ -5,6 +5,7 @@ export interface ServiceSolution {
 }
 
 export interface ServiceItem {
+  id?: string;
   slug: string;
   title: string;
   image: string;
@@ -19,6 +20,8 @@ export interface ServiceItem {
   showcaseImage: string;
   metaTitle: string;
   metaDescription: string;
+  published?: boolean;
+  order?: number;
 }
 
 export const homeServices: ServiceItem[] = [

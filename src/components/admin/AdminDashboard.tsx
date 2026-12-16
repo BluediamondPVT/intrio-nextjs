@@ -5,6 +5,7 @@ import {
   AlertCircle,
   BarChart3,
   BookOpen,
+  Briefcase,
   CheckCircle2,
   ExternalLink,
   Eye,
@@ -13,8 +14,10 @@ import {
   LogOut,
   Pencil,
   Plus,
+  Quote,
   RotateCcw,
   Search,
+  Settings,
   Trash2,
 } from "lucide-react";
 import Image from "next/image";
@@ -24,13 +27,22 @@ import { useEffect, useMemo, useState } from "react";
 import { AnalyticsDashboard } from "@/components/admin/AnalyticsDashboard";
 import { BlogEditor, evaluateBlogSeo } from "@/components/admin/BlogEditor";
 import { ProjectEditor } from "@/components/admin/ProjectEditor";
+import { ServicesManager } from "@/components/admin/ServicesManager";
+import { StudioSettingsEditor } from "@/components/admin/StudioSettingsEditor";
+import { TestimonialsManager } from "@/components/admin/TestimonialsManager";
 import { FxButton } from "@/components/ui/FxButton";
 import { Reveal } from "@/components/ui/Reveal";
 import type { BlogPost } from "@/data/blog";
 import type { ProjectItem } from "@/data/projects";
 
 type FilterStatus = "all" | "published" | "draft";
-type AdminSection = "analytics" | "projects" | "blogs";
+type AdminSection =
+  | "analytics"
+  | "projects"
+  | "blogs"
+  | "services"
+  | "testimonials"
+  | "settings";
 
 interface AdminUser {
   userId: string;
@@ -549,8 +561,53 @@ export function AdminDashboard() {
               <span>New SEO Blog</span>
             </button>
 
+            <button
+              type="button"
+              onClick={() => switchSection("services", "list")}
+              className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
+                section === "services"
+                  ? "bg-[var(--primary-color)] text-white font-medium"
+                  : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <Briefcase className="h-4 w-4 shrink-0" />
+              <span>Services CMS</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => switchSection("testimonials", "list")}
+              className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
+                section === "testimonials"
+                  ? "bg-[var(--primary-color)] text-white font-medium"
+                  : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <Quote className="h-4 w-4 shrink-0" />
+              <span>Testimonials CMS</span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => switchSection("settings", "list")}
+              className={`flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-left transition-colors cursor-pointer border-0 shrink-0 ${
+                section === "settings"
+                  ? "bg-[var(--primary-color)] text-white font-medium"
+                  : "bg-transparent text-white/75 hover:bg-white/5 hover:text-white"
+              }`}
+            >
+              <Settings className="h-4 w-4 shrink-0" />
+              <span>Studio Settings</span>
+            </button>
+
             <Link
-              href={section === "blogs" ? "/blog" : "/projects"}
+              href={
+                section === "blogs"
+                  ? "/blog"
+                  : section === "services"
+                  ? "/services"
+                  : "/projects"
+              }
               className="flex items-center gap-3 px-4 py-3 text-[14px] uppercase tracking-wider text-white/75 hover:bg-white/5 hover:text-white no-underline transition-colors shrink-0"
             >
               <ExternalLink className="h-4 w-4 shrink-0" />
@@ -633,6 +690,15 @@ export function AdminDashboard() {
 
           {/* ANALYTICS SECTION */}
           {section === "analytics" && <AnalyticsDashboard />}
+
+          {/* SERVICES CMS SECTION */}
+          {section === "services" && <ServicesManager />}
+
+          {/* TESTIMONIALS CMS SECTION */}
+          {section === "testimonials" && <TestimonialsManager />}
+
+          {/* STUDIO SETTINGS SECTION */}
+          {section === "settings" && <StudioSettingsEditor />}
 
           {/* PROJECTS SECTION */}
           {section === "projects" &&

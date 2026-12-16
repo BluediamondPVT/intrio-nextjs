@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { BeforeAfterSection } from "@/components/home/BeforeAfterSection";
+import { CostCalculatorCtaSection } from "@/components/home/CostCalculatorCtaSection";
 import { HeroSlider } from "@/components/home/HeroSlider";
 import { HomeAboutSection } from "@/components/home/HomeAboutSection";
 import { HomeBlogSection } from "@/components/home/HomeBlogSection";
@@ -10,6 +12,9 @@ import { VideoBannerSection } from "@/components/home/VideoBannerSection";
 import { WorkProcessSection } from "@/components/home/WorkProcessSection";
 import { getPublishedBlogsCached } from "@/lib/blogsRepo";
 import { getPublishedProjectsCached } from "@/lib/projectsRepo";
+import { getPublishedServicesCached } from "@/lib/servicesRepo";
+import { getStudioSettingsCached } from "@/lib/settingsRepo";
+import { getPublishedTestimonialsCached } from "@/lib/testimonialsRepo";
 
 export const metadata: Metadata = {
   alternates: {
@@ -18,20 +23,25 @@ export const metadata: Metadata = {
 };
 
 export default async function Home() {
-  const [projects, blogs] = await Promise.all([
+  const [projects, blogs, settings, services, testimonials] = await Promise.all([
     getPublishedProjectsCached(),
     getPublishedBlogsCached(),
+    getStudioSettingsCached(),
+    getPublishedServicesCached(),
+    getPublishedTestimonialsCached(),
   ]);
 
   return (
     <main>
       <HeroSlider />
       <HomeAboutSection />
-      <HomeServicesSection />
-      <TestimonialsSection />
+      <HomeServicesSection services={services} />
+      <TestimonialsSection items={testimonials} />
       <HomeProjectsSection projects={projects} />
+      <BeforeAfterSection projects={projects} />
       <WorkProcessSection />
-      <VideoBannerSection />
+      <CostCalculatorCtaSection />
+      <VideoBannerSection youtubeVideoUrl={settings.youtubeVideoUrl} />
       <HomeFaqSection />
       <HomeBlogSection posts={blogs.slice(0, 3)} />
     </main>

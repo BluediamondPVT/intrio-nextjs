@@ -5,6 +5,7 @@ import { PageBanner } from "@/components/common/PageBanner";
 import { TestimonialsSection } from "@/components/home/TestimonialsSection";
 import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
+import { getPublishedTestimonialsCached } from "@/lib/testimonialsRepo";
 
 export const metadata: Metadata = {
   title: "About Our Interior Design Studio",
@@ -20,7 +21,8 @@ const stats = [
   { to: 20, label: "Years of Design Experience", delay: 0.6 },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const testimonials = await getPublishedTestimonialsCached();
   return (
     <main>
       <PageBanner
@@ -95,7 +97,7 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <TestimonialsSection />
+      <TestimonialsSection items={testimonials} />
       <TeamSection />
     </main>
   );

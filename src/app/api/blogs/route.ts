@@ -3,6 +3,7 @@ import { NextResponse } from "next/server";
 import { getServerSession } from "@/lib/auth";
 import { serializeBlogPost, type RawBlogLean } from "@/lib/blogsRepo";
 import { connectDB } from "@/lib/db";
+import { submitUrlsToIndexNow } from "@/lib/indexNow";
 import { ensureSeeded } from "@/lib/seed";
 import { slugifyProjectTitle } from "@/lib/slug";
 import { BlogPostModel } from "@/models/BlogPost";
@@ -151,8 +152,19 @@ export async function POST(request: Request) {
     revalidatePath(`/blog/${slug}`);
     revalidatePath("/sitemap.xml");
 
+    const serialized = serializeBlogPost(created.toObject() as RawBlogLean);
+    const indexNow =
+      serialized.published && !serialized.noIndex
+        ? await submitUrlsToIndexNow([
+            "/",
+            "/blog",
+            `/blog/${slug}`,
+            "/sitemap.xml",
+          ])
+        : null;
+
     return NextResponse.json(
-      { blog: serializeBlogPost(created.toObject() as RawBlogLean) },
+      { blog: serialized, indexNow },
       { status: 201 }
     );
   } catch (err) {

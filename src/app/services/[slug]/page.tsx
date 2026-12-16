@@ -17,7 +17,10 @@ import { PageBanner } from "@/components/common/PageBanner";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { FxButton } from "@/components/ui/FxButton";
 import { Reveal } from "@/components/ui/Reveal";
-import { getServiceBySlug, homeServices } from "@/data/services";
+import {
+  getAllServiceSlugsCached,
+  getServiceBySlugCached,
+} from "@/lib/servicesRepo";
 
 const solutionIcons = [Armchair, Palette, Lightbulb, Ruler, Store, Star];
 
@@ -53,7 +56,8 @@ const processSteps = [
 ];
 
 export async function generateStaticParams() {
-  return homeServices.map((service) => ({ slug: service.slug }));
+  const slugs = await getAllServiceSlugsCached();
+  return slugs.map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({
@@ -62,7 +66,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = await getServiceBySlugCached(slug);
   if (!service) {
     return { title: "Service Not Found" };
   }
@@ -85,7 +89,7 @@ async function ServiceSlugContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const service = getServiceBySlug(slug);
+  const service = await getServiceBySlugCached(slug);
   if (!service) {
     notFound();
   }

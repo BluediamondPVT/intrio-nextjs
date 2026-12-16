@@ -30,6 +30,7 @@ function buildInitialDraft(initialProject?: ProjectItem): ProjectItem {
     image: "/images/projects-wide/1.webp",
     heroImage: "/images/slider/1.webp",
     showcaseImage: "/images/misc/s1.webp",
+    beforeImage: "",
     introText: "",
     headline: "",
     description: "",
@@ -510,6 +511,12 @@ export function ProjectEditor({
               label="Detail Showcase Photo"
               value={form.showcaseImage}
               onChange={(url) => updateField("showcaseImage", url)}
+            />
+
+            <ImageField
+              label="Before Transformation Photo (Optional Slider)"
+              value={form.beforeImage || ""}
+              onChange={(url) => updateField("beforeImage", url)}
             />
 
             {/* Multi-Image Gallery */}

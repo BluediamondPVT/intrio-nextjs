@@ -1,6 +1,13 @@
 export interface TestimonialItem {
+  id?: string;
   quote: string;
   author: string;
+  rating?: number;
+  source?: "studio" | "google";
+  city?: string;
+  googleReviewUrl?: string;
+  published?: boolean;
+  order?: number;
 }
 
 export const testimonials: TestimonialItem[] = [

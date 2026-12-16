@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { PageBanner } from "@/components/common/PageBanner";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
@@ -84,9 +85,18 @@ export default function ContactPage() {
             {/* Contact Form */}
             <div>
               <Reveal variant="fadeInUp">
-                <p className="lg:w-2/3 mb-0">
+                <p className="lg:w-5/6 mb-2">
                   Have a question, suggestion, or just want to say hi? We’re here and happy to
                   hear from you!
+                </p>
+                <p className="text-[14px] mb-0">
+                  Need an instant project ballpark first?{" "}
+                  <Link
+                    href="/cost-calculator"
+                    className="text-[var(--primary-color)] font-semibold underline hover:opacity-80"
+                  >
+                    Try our Interactive Cost Calculator →
+                  </Link>
                 </p>
               </Reveal>
 

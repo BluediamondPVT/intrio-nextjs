@@ -209,6 +209,54 @@ async function BlogSlugContent({
 
                 {post.conclusion && <p>{post.conclusion}</p>}
 
+                {/* Contextual SEO Internal Links */}
+                <div className="my-8 p-6 bg-[var(--bg-light)] border border-black/10 border-l-4 border-l-[var(--primary-color)]">
+                  <div className="text-[11px] uppercase tracking-[1.6px] font-semibold text-[var(--primary-color)] mb-1.5">
+                    Plan Your Own Space
+                  </div>
+                  <h3 className="text-[20px] mb-2">
+                    Calculate Your Turnkey Interior Investment
+                  </h3>
+                  <p className="text-[14px] opacity-85 mb-4">
+                    Compare Essential, Signature Luxury, and Bespoke Atelier budgets or explore local services across{" "}
+                    <Link
+                      href="/locations/thane"
+                      className="text-[var(--primary-color)] font-semibold underline"
+                    >
+                      Thane
+                    </Link>
+                    ,{" "}
+                    <Link
+                      href="/locations/bhiwandi"
+                      className="text-[var(--primary-color)] font-semibold underline"
+                    >
+                      Bhiwandi
+                    </Link>{" "}
+                    and{" "}
+                    <Link
+                      href="/locations/mumbai"
+                      className="text-[var(--primary-color)] font-semibold underline"
+                    >
+                      Mumbai
+                    </Link>
+                    .
+                  </p>
+                  <div className="flex flex-wrap gap-3">
+                    <Link
+                      href="/cost-calculator"
+                      className="px-4 py-2 bg-[var(--bg-dark-1)] text-white text-[12px] uppercase tracking-wider font-semibold no-underline hover:bg-[var(--primary-color)] transition-colors"
+                    >
+                      Open Cost Calculator →
+                    </Link>
+                    <Link
+                      href="/brochure"
+                      className="px-4 py-2 bg-white border border-black/15 text-[var(--heading-font-color)] text-[12px] uppercase tracking-wider font-semibold no-underline hover:border-[var(--primary-color)] transition-colors"
+                    >
+                      Download 2026 Lookbook
+                    </Link>
+                  </div>
+                </div>
+
                 {faqItems.length > 0 && (
                   <div className="mt-10 pt-8 border-t border-black/10">
                     <div className="subtitle mb-2">Common Questions</div>

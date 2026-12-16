@@ -5,11 +5,15 @@ import { X } from "lucide-react";
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
 import { Reveal } from "@/components/ui/Reveal";
+import { toYouTubeEmbedUrl } from "@/data/settings";
 import { useIsDesktop } from "@/hooks/useClientEnv";
 
-const YOUTUBE_EMBED_URL = "https://www.youtube.com/embed/AwhBTrzzqeg?autoplay=1&mute=1";
-
-export function VideoBannerSection() {
+export function VideoBannerSection({
+  youtubeVideoUrl,
+}: {
+  youtubeVideoUrl?: string;
+}) {
+  const embedUrl = toYouTubeEmbedUrl(youtubeVideoUrl || "");
   const sectionRef = useRef<HTMLElement>(null);
   const [modalOpen, setModalOpen] = useState(false);
   const isDesktop = useIsDesktop();
@@ -86,7 +90,7 @@ export function VideoBannerSection() {
                 <X className="h-7 w-7" />
               </button>
               <iframe
-                src={YOUTUBE_EMBED_URL}
+                src={embedUrl}
                 title="Interior Design Video"
                 className="w-full h-full border-0"
                 allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"

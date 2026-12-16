@@ -4,6 +4,7 @@ import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { RelatedProjectsCarousel } from "@/components/projects/RelatedProjectsCarousel";
 import { JsonLd } from "@/components/seo/JsonLd";
+import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { Reveal } from "@/components/ui/Reveal";
 import { getProjectSpecs, type ProjectItem } from "@/data/projects";
 
@@ -127,6 +128,20 @@ export function ProjectDetailsView({
           </div>
 
           <div className="h-[40px]" />
+
+          {project.beforeImage && (
+            <div className="mb-12">
+              <div className="subtitle mb-2">Interactive Comparison</div>
+              <h3 className="text-[28px] mb-5">
+                Before &amp; After Space Transformation
+              </h3>
+              <BeforeAfterSlider
+                beforeImage={project.beforeImage}
+                afterImage={project.heroImage || project.image}
+                alt={project.title}
+              />
+            </div>
+          )}
 
           <ProjectGallery images={project.gallery} projectTitle={project.title} />
         </div>

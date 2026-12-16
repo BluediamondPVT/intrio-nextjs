@@ -11,6 +11,7 @@ export interface RawProjectLean {
   image?: string;
   heroImage?: string;
   showcaseImage?: string;
+  beforeImage?: string;
   introText?: string;
   headline?: string;
   description?: string;
@@ -35,6 +36,7 @@ export function serializeProject(doc: RawProjectLean): ProjectItem {
     image: doc.image || "/images/projects-wide/1.webp",
     heroImage: doc.heroImage || doc.image || "/images/slider/1.webp",
     showcaseImage: doc.showcaseImage || doc.image || "/images/misc/s1.webp",
+    beforeImage: doc.beforeImage || "",
     introText: doc.introText || "",
     headline: doc.headline || doc.title,
     description: doc.description || "",

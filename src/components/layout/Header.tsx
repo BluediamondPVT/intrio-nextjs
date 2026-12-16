@@ -27,6 +27,7 @@ const navItems: NavItem[] = [
     children: [
       { label: "All Services", href: "/services" },
       { label: "Furniture & Decor", href: "/services/furniture-decor-selection" },
+      { label: "Cost Calculator", href: "/cost-calculator" },
     ],
   },
   {
