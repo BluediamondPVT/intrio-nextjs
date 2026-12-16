@@ -20,16 +20,22 @@ export interface StudioSettingsData {
   social: StudioSocialLinks;
 }
 
+export const GOOGLE_MAPS_PROFILE_URL = "https://share.google/1S3IzasAcZ5s1UiDE";
+export const GOOGLE_PROFILE_RATING = 4.9;
+export const GOOGLE_PROFILE_REVIEW_COUNT = 129;
+export const CANONICAL_PRODUCTION_DOMAIN = "https://eagleinteriorwala.com";
+
 export const defaultStudioSettings: StudioSettingsData = {
-  brandName: "Intrio",
-  email: "contact@intrio.com",
-  phoneDisplay: "(212) 555-0134",
-  phoneE164: "+12125550134",
-  whatsappDigits: "12125550134",
+  brandName: "Eagle Interior Wala",
+  email: "contact@eagleinteriorwala.com",
+  phoneDisplay: "+91 81800 11030",
+  phoneE164: "+918180011030",
+  whatsappDigits: "918180011030",
   whatsappPrefill:
-    "Hi Intrio Studio, I would like to discuss an interior design project.",
-  address: "350 5th Ave, New York, NY 10118",
-  hours: "Monday - Saturday 08.00 - 18.00",
+    "Hi Eagle Interior Wala Team, I would like to discuss an interior design, flooring, or stretch ceiling project.",
+  address:
+    "Chamunda Complex, Narpoli Gaon, Narpoli, Bhiwandi, Maharashtra 421305",
+  hours: "Monday - Sunday 09.30 - 21.30",
   youtubeVideoUrl: "https://www.youtube.com/watch?v=AwhBTrzzqeg",
   defaultLeadCountryCode: "91",
   social: {
@@ -37,7 +43,7 @@ export const defaultStudioSettings: StudioSettingsData = {
     twitter: "https://x.com",
     instagram: "https://instagram.com",
     youtube: "https://youtube.com",
-    whatsapp: "https://wa.me/12125550134",
+    whatsapp: "https://wa.me/918180011030",
   },
 };
 

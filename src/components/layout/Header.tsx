@@ -26,7 +26,12 @@ const navItems: NavItem[] = [
     href: "/services",
     children: [
       { label: "All Services", href: "/services" },
-      { label: "Furniture & Decor", href: "/services/furniture-decor-selection" },
+      { label: "Wooden & SPC Flooring", href: "/services/wooden-spc-flooring" },
+      { label: "Epoxy 3D Flooring", href: "/services/epoxy-3d-flooring" },
+      { label: "Stretch Ceilings", href: "/services/stretch-ceilings" },
+      { label: "3D Custom Wallpapers", href: "/services/3d-custom-wallpapers" },
+      { label: "Modular Kitchen & Wardrobe", href: "/services/modular-kitchen-wardrobes" },
+      { label: "Turnkey Home Interiors", href: "/services/turnkey-home-interiors" },
       { label: "Cost Calculator", href: "/cost-calculator" },
     ],
   },
@@ -35,7 +40,7 @@ const navItems: NavItem[] = [
     href: "/projects",
     children: [
       { label: "All Projects", href: "/projects" },
-      { label: "Featured Project", href: "/projects/modern-minimalist-living-room" },
+      { label: "Thane 3 BHK & Wooden Floor", href: "/projects/hiranandani-thane-wooden-flooring-living" },
     ],
   },
   { label: "FAQ", href: "/faq" },
@@ -44,7 +49,7 @@ const navItems: NavItem[] = [
     href: "/blog",
     children: [
       { label: "All Posts", href: "/blog" },
-      { label: "Featured Article", href: "/blog/smart-layout-planning" },
+      { label: "Thane Interior Cost Guide", href: "/blog/interior-design-cost-in-thane-bhiwandi-2026" },
     ],
   },
   { label: "Contact", href: "/contact" },

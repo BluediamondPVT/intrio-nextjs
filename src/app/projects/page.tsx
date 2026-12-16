@@ -4,9 +4,9 @@ import { ProjectsGrid } from "@/components/projects/ProjectsGrid";
 import { getPublishedProjectsCached } from "@/lib/projectsRepo";
 
 export const metadata: Metadata = {
-  title: "Projects | Intrio — Interior Design",
+  title: "Thane & Bhiwandi Portfolio & Case Studies",
   description:
-    "Explore Intrio's residential and commercial interior design portfolio crafted with comfort, functionality, and timeless elegance.",
+    "Explore executed residential and commercial interiors, wooden & SPC flooring, epoxy 3D floors, and backlit stretch ceilings by Eagle Interior Wala.",
   alternates: {
     canonical: "/projects",
   },
@@ -20,7 +20,7 @@ export default async function ProjectsPage() {
       <PageBanner
         title="Projects"
         crumb="Projects"
-        description="We create inspiring interiors that combine comfort, functionality, and timeless design. Every space is thoughtfully tailored to reflect your lifestyle and needs."
+        description="Explore completed residences, showrooms, modular kitchens, wooden floors & backlit stretch ceilings delivered across Thane West, Bhiwandi, and Mumbai."
       />
 
       <section className="intrio-section">

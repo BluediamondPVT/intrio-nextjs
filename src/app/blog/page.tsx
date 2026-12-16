@@ -5,9 +5,9 @@ import { PageBanner } from "@/components/common/PageBanner";
 import { getPublishedBlogsCached } from "@/lib/blogsRepo";
 
 export const metadata: Metadata = {
-  title: "Interior Design Blog & Insights",
+  title: "Thane & Bhiwandi Interior Design Blog & Cost Guides",
   description:
-    "Explore expert interior design guides on layout planning, lighting, color palettes, materials, and space optimization by Intrio.",
+    "Practical guides on 2 BHK & 3 BHK interior design cost, waterproof SPC vs wooden flooring, stretch ceilings, epoxy 3D floors & modular kitchens by Eagle Interior Wala.",
   alternates: { canonical: "/blog" },
 };
 
@@ -19,7 +19,7 @@ export default async function BlogPage() {
       <PageBanner
         title="Blog"
         crumb="Blog"
-        description="We create inspiring interiors that combine comfort, functionality, and timeless design. Every space is thoughtfully tailored to reflect your lifestyle and needs."
+        description="Honest pricing guides, monsoon-proof material comparisons, and space planning insights crafted by Eagle Interior Wala for Thane & Bhiwandi homes."
       />
 
       <section className="intrio-section">

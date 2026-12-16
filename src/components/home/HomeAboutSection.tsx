@@ -3,10 +3,10 @@ import { CountUp } from "@/components/ui/CountUp";
 import { Reveal } from "@/components/ui/Reveal";
 
 const stats = [
-  { to: 65250, label: "Design Hours Completed", delay: 0 },
-  { to: 23160, label: "Satisfied Clients", delay: 0.2 },
-  { to: 150, label: "Awards Winning", delay: 0.4 },
-  { to: 20, label: "Years of Design Experience", delay: 0.6 },
+  { to: 350, label: "Interiors & 3D Floors Delivered", delay: 0 },
+  { to: 129, label: "4.9★ Google Verified Reviews", delay: 0.2 },
+  { to: 15, label: "Min Reach Across Thane West", delay: 0.4 },
+  { to: 10, label: "Years of Local Craftsmanship", delay: 0.6 },
 ];
 
 export function HomeAboutSection() {
@@ -20,7 +20,7 @@ export function HomeAboutSection() {
                 <Reveal variant="scaleIn">
                   <Image
                     src="/images/misc/s1.webp"
-                    alt="Intrio interior design"
+                    alt="Eagle Interior Wala — Narpoli Bhiwandi & Thane Studio"
                     width={800}
                     height={1000}
                     sizes="(max-width: 768px) 100vw, 33vw"
@@ -32,31 +32,26 @@ export function HomeAboutSection() {
           </div>
 
           <div>
-            <div className="subtitle">About Us</div>
+            <div className="subtitle">Eagle Interior Wala · By Eagle 3D Flooring</div>
             <Reveal variant="fadeInRight" delay={0.2}>
-              <h2>We’re committed to turning your vision into reality</h2>
+              <h2>Built for Real Homes Across Bhiwandi &amp; Thane</h2>
             </Reveal>
           </div>
 
           <div>
             <Reveal variant="fadeInRight" delay={0.4}>
               <p className="mb-4">
-                We create spaces that are not only visually stunning but also functional and
-                uniquely yours. Whether it’s a private residence or a commercial space, our interior
-                design services are tailored to bring your vision to life with style and
-                precision.
+                Born in Chamunda Complex, Narpoli, Bhiwandi with a 4.9★ rating across 129+ Google
+                reviews, we unite in-house Wooden &amp; SPC Flooring, Epoxy 3D surfaces, Stretch
+                Ceilings, 3D Wallpapers, and Modular Woodwork under one honest roof.
               </p>
             </Reveal>
             <Reveal variant="fadeInRight" delay={0.6}>
               <div className="text-right">
-                <Image
-                  src="/images/misc/signature.webp"
-                  alt="John Smith Signature"
-                  width={150}
-                  height={60}
-                  className="w-[150px] h-auto ml-auto mb-2"
-                />
-                <h3 className="hs-5 mb-0">John Smith</h3>
+                <h3 className="hs-5 mb-0">Eagle Interior Wala</h3>
+                <div className="text-[13px] opacity-70">
+                  Narpoli, Bhiwandi · Serving Thane &amp; Mumbai
+                </div>
               </div>
             </Reveal>
           </div>
@@ -69,7 +64,7 @@ export function HomeAboutSection() {
             <Reveal key={stat.label} variant="fadeInRight" delay={stat.delay}>
               <div>
                 <h3 className="fs-40 mb-0">
-                  <CountUp to={stat.to} duration={3000} />+
+                  <CountUp to={stat.to} duration={2500} />+
                 </h3>
                 <div>{stat.label}</div>
               </div>

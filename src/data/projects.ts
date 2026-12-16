@@ -30,179 +30,201 @@ export interface ProjectItem {
 export const defaultProjects: ProjectItem[] = [
   {
     id: "proj-1",
-    slug: "modern-minimalist-living-room",
-    title: "Modern Minimalist Living Room",
+    slug: "hiranandani-thane-wooden-flooring-living",
+    title: "Hiranandani Estate 3 BHK Living & Wooden Flooring",
     image: "/images/projects-wide/1.webp",
     heroImage: "/images/slider/1.webp",
     showcaseImage: "/images/misc/s1.webp",
+    beforeImage: "/images/misc/l1.webp",
     introText:
-      "We designed a serene, light-filled living environment that balances warm natural textures with crisp architectural lines for effortless everyday living.",
+      "A sunlit 3 BHK residence in Hiranandani Estate, Thane West transformed with 100% waterproof herringbone SPC wood flooring, concealed cove ceilings, and custom walnut joinery.",
     headline:
-      "A calm, open-plan living room crafted with warm oak accents, tailored upholstery, and diffused natural light.",
+      "Seamless waterproof wooden flooring and warm fluted panelling crafted for an active Thane West family.",
     description:
-      "Every proportion in this residence was planned around visual openness and acoustic comfort. Low-profile seating, bespoke recessed millwork, and tactile linen textiles soften the clean minimalist geometry while keeping clutter completely out of sight.",
-    location: "Manhattan, New York",
-    year: "2024",
-    client: "Private Residence — Tribeca",
-    budget: "$75K - $100K",
-    serviceType: "Residential Interior Design",
-    tags: ["Private Residence", "Open Space", "Contemporary"],
-    gallery: ["/images/misc/l1.webp", "/images/misc/l2.webp", "/images/misc/l3.webp"],
+      "The homeowners loved warm timber floors but worried about monsoon wet-mopping near the balcony. We laid high-density 6mm waterproof SPC planks right over the existing tiles, framed the TV wall in fluted teak louvers with diffused cove light, and balanced acoustic warmth without breaking a single floor tile.",
+    location: "Hiranandani Estate, Thane West",
+    year: "2026",
+    client: "Private Residence — Rodas Enclave",
+    budget: "₹12.5L – ₹15L",
+    serviceType: "Wooden & SPC Flooring",
+    tags: ["Thane West", "Wooden Flooring", "Turnkey 3 BHK"],
+    gallery: [
+      "/images/misc/l1.webp",
+      "/images/misc/l2.webp",
+      "/images/misc/l3.webp",
+    ],
     published: true,
-    metaTitle: "Modern Minimalist Living Room | Intrio Interior Design",
+    metaTitle:
+      "Hiranandani Estate Thane Wooden Flooring & 3 BHK Living | Eagle Interior Wala",
     metaDescription:
-      "Explore Intrio's Modern Minimalist Living Room project featuring custom millwork, natural oak finishes, and contemporary open-plan spatial planning.",
-    updatedAt: "2025-01-15T10:00:00.000Z",
+      "See how Eagle Interior Wala transformed a 3 BHK in Hiranandani Estate, Thane West using waterproof SPC wooden flooring, fluted panels, and warm lighting.",
+    updatedAt: "2026-03-10T10:00:00.000Z",
   },
   {
     id: "proj-2",
-    slug: "luxury-contemporary-bedroom-suite",
-    title: "Luxury Contemporary Bedroom Suite",
+    slug: "narpoli-bhiwandi-stretch-ceiling-master-suite",
+    title: "Narpoli Residence Backlit Stretch Ceiling & Suite",
     image: "/images/projects-wide/2.webp",
     heroImage: "/images/projects-wide/2.webp",
-    showcaseImage: "/images/misc/l2.webp",
+    showcaseImage: "/images/misc/s2.webp",
+    beforeImage: "/images/misc/l2.webp",
     introText:
-      "A tranquil primary suite designed as a private sanctuary with layered ambient lighting, upholstered wall paneling, and custom walnut cabinetry.",
+      "An executive master suite in Narpoli, Bhiwandi featuring a glare-free backlit translucent stretch ceiling, upholstered headboard wall, and floor-to-ceiling wardrobes.",
     headline:
-      "Soft indirect lighting and rich neutral textures come together for restful luxury.",
+      "Architectural skylight stretch ceiling and tailored suite storage finished in record turnaround time.",
     description:
-      "We transformed an oversized primary bedroom into an intimate retreat by zoning a lounge corner, integrating concealed cove lighting, and pairing brushed bronze hardware with bespoke boucle seating.",
-    location: "Upper East Side, New York",
-    year: "2024",
-    client: "Harrison Family Residence",
-    budget: "$60K - $85K",
-    serviceType: "Furniture & Decor Selection",
-    tags: ["Master Suite", "Luxury", "Soft Lighting"],
-    gallery: ["/images/misc/l2.webp", "/images/projects-wide/2.webp", "/images/misc/l1.webp"],
+      "Instead of heavy gypsum bulkheads that lower ceiling height, our installation crew mounted sleek recessed aluminum tracks and a German translucent stretch membrane lit by dimmable 3000K–4500K LED strips—giving an even daylight glow by morning and hotel ambience at night.",
+    location: "Narpoli, Bhiwandi",
+    year: "2026",
+    client: "Private Bungalow — Narpoli",
+    budget: "₹6.5L – ₹8.5L",
+    serviceType: "Stretch Ceilings",
+    tags: ["Bhiwandi", "Stretch Ceiling", "Master Suite"],
+    gallery: [
+      "/images/misc/l2.webp",
+      "/images/misc/l1.webp",
+      "/images/misc/l3.webp",
+    ],
     published: true,
-    metaTitle: "Luxury Contemporary Bedroom Suite | Intrio Interior Design",
+    metaTitle:
+      "Narpoli Bhiwandi Stretch Ceiling & Bedroom Interior | Eagle Interior Wala",
     metaDescription:
-      "Discover how Intrio crafted a luxury contemporary bedroom suite with layered soft lighting, bespoke cabinetry, and refined finishes.",
-    updatedAt: "2025-01-20T10:00:00.000Z",
+      "Explore Eagle Interior Wala's Narpoli, Bhiwandi master bedroom project combining translucent backlit stretch ceilings and sleek wardrobes.",
+    updatedAt: "2026-03-18T10:00:00.000Z",
   },
   {
     id: "proj-3",
-    slug: "scandinavian-inspired-kitchen-design",
-    title: "Scandinavian Inspired Kitchen Design",
+    slug: "ghodbunder-road-modular-kitchen-dining",
+    title: "Ghodbunder Road Waterproof Modular Kitchen",
     image: "/images/projects-wide/3.webp",
     heroImage: "/images/projects-wide/3.webp",
-    showcaseImage: "/images/misc/l3.webp",
+    showcaseImage: "/images/misc/c1.webp",
+    beforeImage: "/images/misc/l3.webp",
     introText:
-      "Nordic simplicity meets practical culinary flow with matte cabinetry, honed stone countertops, and warm white-oak island seating.",
+      "A high-utility parallel modular kitchen on Ghodbunder Road, Thane built with IS-710 BWP marine ply, HDHMR matte shutters, quartz counters, and concealed chimney ducting.",
     headline:
-      "Bright, functional Scandinavian kitchen built for daily cooking and effortless entertaining.",
+      "Ergonomic Indian kitchen engineered for heavy daily cooking with zero dead corners.",
     description:
-      "By opening the partition wall and introducing full-height pantry storage, the kitchen gained generous prep space and uninterrupted daylight. Integrated appliances preserve clean sightlines across the dining zone.",
-    location: "Seattle, Washington",
-    year: "2024",
-    client: "Nordic Loft Renovation",
-    budget: "$90K - $120K",
-    serviceType: "Renovation & Space Planning",
-    tags: ["Kitchen", "Nordic Style", "Minimalist"],
-    gallery: ["/images/misc/l3.webp", "/images/projects-wide/3.webp", "/images/misc/s1.webp"],
+      "To handle Mumbai monsoon humidity and continuous cooking steam, we engineered sink carcasses out of waterproof BWP marine ply and upper cabinets from satin matte HDHMR. Blum corner pull-outs, tall pantry units, and warm under-cabinet profile lighting keep prep counters spotless.",
+    location: "Ghodbunder Road, Thane",
+    year: "2026",
+    client: "Private 2 BHK Residence",
+    budget: "₹3.8L – ₹5.2L",
+    serviceType: "Modular Kitchens & Wardrobes",
+    tags: ["Thane West", "Modular Kitchen", "Waterproof BWP"],
+    gallery: [
+      "/images/misc/l3.webp",
+      "/images/misc/l1.webp",
+      "/images/misc/l2.webp",
+    ],
     published: true,
-    metaTitle: "Scandinavian Inspired Kitchen Design | Intrio Interior Design",
+    metaTitle:
+      "Ghodbunder Road Thane Modular Kitchen Design | Eagle Interior Wala",
     metaDescription:
-      "See Intrio's Scandinavian inspired kitchen design combining pale oak joinery, stone surfaces, and ergonomic space planning.",
-    updatedAt: "2025-02-02T10:00:00.000Z",
+      "BWP waterproof modular kitchen with quartz counters and tall pantry units designed on Ghodbunder Road, Thane by Eagle Interior Wala.",
+    updatedAt: "2026-03-22T10:00:00.000Z",
   },
   {
     id: "proj-4",
-    slug: "elegant-home-office-workspace",
-    title: "Elegant Home Office Workspace",
+    slug: "bhiwandi-corporate-showroom-epoxy-3d",
+    title: "Bhiwandi Flagship Office & Epoxy 3D Lounge",
     image: "/images/projects-wide/4.webp",
     heroImage: "/images/projects-wide/4.webp",
-    showcaseImage: "/images/misc/l1.webp",
+    showcaseImage: "/images/misc/c2.webp",
     introText:
-      "An executive home study engineered for deep focus, video calls, and organized storage without sacrificing residential warmth.",
+      "A crisp reception lobby and director cabin in the Kalyan–Bhiwandi corridor featuring seamless pearl-metallic epoxy flooring, custom acoustic panels, and 3D branding murals.",
     headline:
-      "Tailored workspace blending acoustic elegance, built-in shelving, and ergonomic comfort.",
+      "Seamless metallic epoxy floor and statement executive workspace near Anjurphata.",
     description:
-      "Custom floor-to-ceiling bookshelves frame a solid walnut desk positioned for glare-free natural light. Concealed cable management and warm task lighting keep the studio polished throughout the workday.",
-    location: "Chicago, Illinois",
+      "Heavy showroom footfall dulls standard tiles fast. We ground and primed the concrete slab and poured a jointless bronze-and-pearl metallic epoxy resin coat sealed under anti-scratch aliphatic PU—paired with acoustic wall louvers and glossy ceiling panels.",
+    location: "Anjurphata, Bhiwandi",
     year: "2025",
-    client: "Private Executive Study",
-    budget: "$35K - $50K",
-    serviceType: "Concept Development",
-    tags: ["Home Office", "Productivity", "Modern"],
-    gallery: ["/images/misc/l1.webp", "/images/projects-wide/4.webp", "/images/misc/l2.webp"],
+    client: "Commercial Textile Studio",
+    budget: "₹9L – ₹12L",
+    serviceType: "Epoxy 3D & Metallic Flooring",
+    tags: ["Bhiwandi", "Epoxy 3D Flooring", "Commercial"],
+    gallery: [
+      "/images/misc/l1.webp",
+      "/images/misc/l2.webp",
+      "/images/misc/l3.webp",
+    ],
     published: true,
-    metaTitle: "Elegant Home Office Workspace | Intrio Interior Design",
+    metaTitle:
+      "Bhiwandi Commercial Office & Metallic Epoxy Flooring | Eagle Interior Wala",
     metaDescription:
-      "Explore Intrio's modern home office design featuring built-in walnut shelving, task lighting, and calm productivity-focused layout.",
-    updatedAt: "2025-02-14T10:00:00.000Z",
+      "Jointless metallic epoxy flooring and turnkey executive office design in Bhiwandi by Eagle Interior Wala (Eagle 3D Flooring).",
+    updatedAt: "2026-01-12T10:00:00.000Z",
   },
   {
     id: "proj-5",
-    slug: "warm-rustic-dining-room-concept",
-    title: "Warm Rustic Dining Room Concept",
+    slug: "majiwada-thane-3d-wallpaper-dining-suite",
+    title: "Majiwada Thane Seamless 3D Wallpaper & Dining",
     image: "/images/projects-wide/5.webp",
     heroImage: "/images/projects-wide/5.webp",
-    showcaseImage: "/images/misc/s2.webp",
+    showcaseImage: "/images/misc/c3.webp",
     introText:
-      "A welcoming dining space anchored by reclaimed timber, sculptural pendant lighting, and earthy limewash walls.",
+      "A contemporary dining and foyer revamp in Majiwada, Thane combining a custom-scaled tropical 3D wallpaper mural, warm oak dining table, and WPC louver framing.",
     headline:
-      "Organic timber textures and warm architectural tones designed for memorable gatherings.",
+      "Warm custom mural backdrop turning an empty Majiwada wall into the heart of the home.",
     description:
-      "Balancing rustic character with refined restraint, we paired a handcrafted solid oak dining table with contemporary woven chairs and dimmable linear lighting that transitions smoothly from daytime brunch to dinner hosting.",
-    location: "Los Angeles, California",
+      "Before putting furniture in place, we rendered photoreal wall-mural mockups directly over photos of the client's flat. Printed in one seamless washable canvas panel and bordered by champagne brass strips, the dining corner came alive in under 48 hours.",
+    location: "Majiwada, Thane West",
     year: "2025",
-    client: "Oakwood Villa",
-    budget: "$45K - $65K",
-    serviceType: "Residential Interior Design",
-    tags: ["Dining Area", "Rustic", "Natural Wood"],
-    gallery: ["/images/misc/s2.webp", "/images/projects-wide/5.webp", "/images/misc/l3.webp"],
+    client: "Lodha Majiwada Residence",
+    budget: "₹2.4L – ₹3.5L",
+    serviceType: "3D Custom Wallpapers & Murals",
+    tags: ["Thane West", "3D Wallpaper", "Dining Makeover"],
+    gallery: [
+      "/images/misc/l2.webp",
+      "/images/misc/l3.webp",
+      "/images/misc/l1.webp",
+    ],
     published: true,
-    metaTitle: "Warm Rustic Dining Room Concept | Intrio Interior Design",
+    metaTitle:
+      "Majiwada Thane 3D Custom Wallpaper & Dining Redesign | Eagle Interior Wala",
     metaDescription:
-      "View Intrio's warm rustic dining room concept pairing natural wood craftsmanship, earthy finishes, and bespoke lighting.",
-    updatedAt: "2025-03-01T10:00:00.000Z",
+      "Seamless custom 3D wallpaper mural and WPC louver wall transformation in Majiwada, Thane West by Eagle Interior Wala.",
+    updatedAt: "2025-11-28T10:00:00.000Z",
   },
   {
     id: "proj-6",
-    slug: "luxury-bathroom-with-marble-finish",
-    title: "Luxury Bathroom With Marble Finish",
+    slug: "kolshet-thane-turnkey-spa-bath-3d-epoxy",
+    title: "Kolshet Thane Turnkey Residence & Gloss 3D Floor",
     image: "/images/projects-wide/6.webp",
     heroImage: "/images/projects-wide/6.webp",
-    showcaseImage: "/images/misc/l2.webp",
+    showcaseImage: "/images/misc/w1.webp",
     introText:
-      "A spa-caliber bath suite clad in bookmatched veining marble, brushed brass fixtures, and heated limestone flooring.",
+      "A complete turnkey 2 BHK interior and waterproof resin-coated spa bathroom finish on Kolshet Road, Thane delivered with full false ceilings, wardrobes, and ambient lighting.",
     headline:
-      "Spa-inspired architectural bathroom featuring bookmatched marble and warm metallic accents.",
+      "Moisture-proof surfaces, translucent ceilings, and serene turnkey comfort on Kolshet Road.",
     description:
-      "Designed to evoke a boutique wellness retreat, this bathroom integrates a freestanding soaking tub, frameless glass wet zone, floating stone vanity, and soft backlit mirrors for tranquil daily rituals.",
-    location: "Miami, Florida",
-    year: "2025",
-    client: "Bayshore Penthouse",
-    budget: "$80K - $115K",
-    serviceType: "Renovation & Space Planning",
-    tags: ["Bathroom", "Marble", "Premium Finish"],
-    gallery: ["/images/projects-wide/6.webp", "/images/misc/l2.webp", "/images/misc/l1.webp"],
+      "Delivered from bare builder possession to move-in keys within 10 weeks, this Kolshet residence unites soft-close matte wardrobes, subtle wooden SPC bedrooms, and a joint-free marble-effect resin bath zone that cleans in minutes.",
+    location: "Kolshet Road, Thane West",
+    year: "2026",
+    client: "Private Family — Kolshet",
+    budget: "₹10.5L – ₹13L",
+    serviceType: "Turnkey Home & Office Interiors",
+    tags: ["Thane West", "Turnkey 2 BHK", "Epoxy 3D Flooring"],
+    gallery: [
+      "/images/misc/l3.webp",
+      "/images/misc/l2.webp",
+      "/images/misc/l1.webp",
+    ],
     published: true,
-    metaTitle: "Luxury Bathroom With Marble Finish | Intrio Interior Design",
+    metaTitle:
+      "Kolshet Road Thane Turnkey 2 BHK Interior | Eagle Interior Wala",
     metaDescription:
-      "Explore Intrio's luxury marble bathroom project featuring spa-like finishes, freestanding tub, and warm brass detailing.",
-    updatedAt: "2025-03-10T10:00:00.000Z",
+      "Full 2 BHK turnkey interior transformation on Kolshet Road, Thane by Eagle Interior Wala with SPC flooring, wardrobes, and resin surfaces.",
+    updatedAt: "2026-02-19T10:00:00.000Z",
   },
 ];
 
-// Keep `projects` export for backward compatibility across existing components
-export const projects: ProjectItem[] = defaultProjects;
-
 export function getProjectSpecs(project: ProjectItem): ProjectSpec[] {
   return [
-    { label: "Client", value: project.client },
     { label: "Location", value: project.location },
-    { label: "Budget", value: project.budget },
-    { label: "Services", value: project.serviceType },
     { label: "Year", value: project.year },
+    { label: "Client", value: project.client },
+    { label: "Budget", value: project.budget },
+    { label: "Service", value: project.serviceType },
   ];
-}
-
-export function getStaticProjectBySlug(slug: string): ProjectItem | undefined {
-  return defaultProjects.find((p) => p.slug === slug);
-}
-
-export function getStaticRelatedProjects(currentSlug: string): ProjectItem[] {
-  return defaultProjects.filter((p) => p.slug !== currentSlug && p.published);
 }

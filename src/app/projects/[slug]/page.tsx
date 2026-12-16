@@ -7,6 +7,7 @@ import {
   getProjectBySlugCached,
   getPublishedProjectsCached,
 } from "@/lib/projectsRepo";
+import { getPublishedServicesCached } from "@/lib/servicesRepo";
 
 export async function generateStaticParams() {
   const slugs = await getAllProjectSlugsCached();
@@ -49,9 +50,10 @@ async function ProjectSlugContent({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const [project, allPublished] = await Promise.all([
+  const [project, allPublished, allServices] = await Promise.all([
     getProjectBySlugCached(slug),
     getPublishedProjectsCached(),
+    getPublishedServicesCached(),
   ]);
 
   if (!project || !project.published) {
@@ -59,7 +61,11 @@ async function ProjectSlugContent({
   }
 
   return (
-    <ProjectDetailsView project={project} relatedProjects={allPublished} />
+    <ProjectDetailsView
+      project={project}
+      relatedProjects={allPublished}
+      services={allServices}
+    />
   );
 }
 

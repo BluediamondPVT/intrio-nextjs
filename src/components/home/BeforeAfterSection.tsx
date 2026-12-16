@@ -19,33 +19,33 @@ interface TransformationShowcaseItem {
 const fallbackTransformations: TransformationShowcaseItem[] = [
   {
     id: "trans-1",
-    title: "Modern Minimalist Living Room",
-    location: "Manhattan, New York",
-    slug: "modern-minimalist-living-room",
+    title: "Hiranandani Estate 3 BHK Living & Wooden Flooring",
+    location: "Hiranandani Estate, Thane West",
+    slug: "hiranandani-thane-wooden-flooring-living",
     beforeImage: "/images/misc/l1.webp",
     afterImage: "/images/projects-wide/1.webp",
     summary:
-      "Opened sightlines, replaced heavy partitions with custom recessed oak millwork, and layered warm cove lighting.",
+      "Laid waterproof SPC herringbone wooden flooring straight over existing builder tiles paired with fluted oak TV panelling.",
   },
   {
     id: "trans-2",
-    title: "Luxury Contemporary Bedroom Suite",
-    location: "Beverly Hills, Los Angeles",
-    slug: "luxury-contemporary-bedroom-suite",
+    title: "Narpoli Residence Backlit Stretch Ceiling & Suite",
+    location: "Narpoli, Bhiwandi",
+    slug: "narpoli-bhiwandi-stretch-ceiling-master-suite",
     beforeImage: "/images/misc/l2.webp",
     afterImage: "/images/projects-wide/2.webp",
     summary:
-      "Transformed a stark shell into an acoustic suite with upholstered wall panelling, concealed drapery, and warm brass pendants.",
+      "Replaced bare slab lighting with a crisp German translucent backlit stretch ceiling and sleek storage wardrobes in 48 hours.",
   },
   {
     id: "trans-3",
-    title: "Boutique Culinary & Lounge Redesign",
-    location: "Tribeca, New York",
-    slug: "modern-minimalist-living-room",
+    title: "Ghodbunder Road Waterproof Modular Kitchen",
+    location: "Ghodbunder Road, Thane",
+    slug: "ghodbunder-road-modular-kitchen-dining",
     beforeImage: "/images/misc/l3.webp",
     afterImage: "/images/projects-wide/3.webp",
     summary:
-      "Re-engineered circulation with custom fluted stone counters, acoustic ceiling baffles, and architectural track illumination.",
+      "Upgraded bare plumbing points into an ergonomic IS-710 BWP marine-ply modular kitchen with quartz counters and under-cabinet LED strips.",
   },
 ];
 
@@ -74,8 +74,7 @@ export function BeforeAfterSection({
   }, [projects]);
 
   const [selectedId, setSelectedId] = useState<string>(items[0]?.id || "");
-  const active =
-    items.find((item) => item.id === selectedId) ?? items[0];
+  const active = items.find((item) => item.id === selectedId) ?? items[0];
 
   if (!active) return null;
 
@@ -87,11 +86,9 @@ export function BeforeAfterSection({
             <Reveal variant="fadeInUp">
               <div className="subtitle">Space Transformations</div>
               <h2 className="mb-3">
-                Drag to See the Architectural Before &amp; After
+                Drag to See the Real Before &amp; After
               </h2>
-              <p className="mb-0 opacity-85">
-                {active.summary}
-              </p>
+              <p className="mb-0 opacity-85">{active.summary}</p>
             </Reveal>
 
             <div className="space-y-2 pt-2">

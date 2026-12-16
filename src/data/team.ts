@@ -6,13 +6,13 @@ export interface TeamMember {
 
 export const teamMembers: TeamMember[] = [
   {
-    name: "Anna Charline",
-    role: "Lead Interior Designer",
-    image: "/images/team/2.webp",
+    name: "Eagle 3D & Turnkey Lead",
+    role: "Founder & Site Execution Head — Bhiwandi & Thane",
+    image: "/images/team/3.webp",
   },
   {
-    name: "John Smith",
-    role: "Design Director",
-    image: "/images/team/3.webp",
+    name: "Senior 3D Spatial Designer",
+    role: "Concept Visualization, Kitchen & Modular Architecture",
+    image: "/images/team/2.webp",
   },
 ];

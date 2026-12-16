@@ -45,7 +45,7 @@ function buildWhatsAppUrl(phone: string, name: string): string {
   const digits = phone.replace(/\D/g, "").replace(/^0+/, "");
   const normalized = digits.length <= 10 && digits ? `91${digits}` : digits;
   const firstName = name.trim().split(/\s+/)[0] || "there";
-  const text = `Hi ${firstName}, thank you for contacting Intrio Interior Design! We received your inquiry and would love to discuss your space.`;
+  const text = `Hi ${firstName}, thank you for contacting Eagle Interior Wala (Eagle 3D Flooring)! We received your inquiry and would love to discuss your space.`;
   return normalized
     ? `https://wa.me/${normalized}?text=${encodeURIComponent(text)}`
     : "#";
@@ -102,10 +102,10 @@ function buildAdminAlertHtml(ctx: LeadEmailContext, siteUrl: string): string {
           <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C98F65;font-weight:700;">
             ${
               isCalculator
-                ? "Intrio Studio · Quote Calculator Lead"
+                ? "Eagle Interior Wala · Quote Calculator Lead"
                 : isBrochure
-                ? "Intrio Studio · Lookbook Download Lead"
-                : "Intrio Studio · New Lead Alert"
+                ? "Eagle Interior Wala · Lookbook Download Lead"
+                : "Eagle Interior Wala · New Lead Alert"
             }
           </div>
           <h1 style="margin:6px 0 0;font-size:22px;font-weight:500;text-transform:uppercase;letter-spacing:0.5px;">
@@ -174,7 +174,7 @@ function buildClientConfirmationHtml(
       <div style="max-width:600px;margin:0 auto;background:#FFFFFF;border:1px solid #DFD8CE;">
         <div style="background:#34241C;padding:28px;color:#FFFFFF;">
           <div style="font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#C98F65;font-weight:700;">
-            Intrio — Interior Design Studio
+            Eagle Interior Wala — By Eagle 3D Flooring
           </div>
           <h1 style="margin:8px 0 0;font-size:24px;font-weight:400;text-transform:uppercase;">
             Thank You For Reaching Out
@@ -204,9 +204,9 @@ function buildClientConfirmationHtml(
           </a>
 
           <div style="margin-top:28px;padding-top:18px;border-top:1px solid #EEE9E2;font-size:13px;color:#7A6A60;">
-            <div><strong>Intrio Interior Design</strong></div>
-            <div>350 5th Ave, New York, NY 10118 · (212) 555-0134</div>
-            <div>Monday – Saturday, 08:00 – 18:00</div>
+            <div><strong>Eagle Interior Wala · Eagle 3D Flooring</strong></div>
+            <div>Chamunda Complex, Narpoli, Bhiwandi, Maharashtra 421305 · +91 81800 11030</div>
+            <div>Monday – Sunday, 09:30 – 21:30</div>
           </div>
         </div>
       </div>
@@ -288,7 +288,7 @@ export async function dispatchLeadEmails(
         ? `New Quote Calculator Lead: ${ctx.name} (${ctx.phone})`
         : ctx.source === "brochure"
         ? `Studio Lookbook Downloaded: ${ctx.name} (${ctx.phone})`
-        : `New Intrio Lead: ${ctx.name} (${ctx.phone})`,
+        : `New Eagle Interior Wala Lead: ${ctx.name} (${ctx.phone})`,
       html: buildAdminAlertHtml(ctx, siteUrl),
     }),
     sendViaResend({
@@ -296,7 +296,7 @@ export async function dispatchLeadEmails(
       from: fromEmail,
       to: [ctx.email],
       replyTo: adminEmail,
-      subject: "We received your inquiry — Intrio Interior Design",
+      subject: "We received your inquiry — Eagle Interior Wala",
       html: buildClientConfirmationHtml(ctx, siteUrl),
     }),
   ]);

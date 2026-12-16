@@ -18,12 +18,13 @@ const quickLinks = [
 ];
 
 const exploreLinks = [
-  { label: "Service Details", href: "/services/furniture-decor-selection" },
+  { label: "Wooden & SPC Flooring", href: "/services/wooden-spc-flooring" },
+  { label: "Epoxy 3D Flooring", href: "/services/epoxy-3d-flooring" },
+  { label: "Stretch Ceilings", href: "/services/stretch-ceilings" },
   { label: "Cost Calculator", href: "/cost-calculator" },
   { label: "2026 Studio Lookbook", href: "/brochure" },
-  { label: "Featured Project", href: "/projects/modern-minimalist-living-room" },
-  { label: "Featured Article", href: "/blog/smart-layout-planning" },
-  { label: "Free Consultation", href: "/contact" },
+  { label: "Thane Interior Studio", href: "/locations/thane" },
+  { label: "Bhiwandi HQ Studio", href: "/locations/bhiwandi" },
   { label: "Studio Admin", href: "/login" },
 ];
 
@@ -130,12 +131,9 @@ export function Footer({
             {[
               { city: "Thane", slug: "thane" },
               { city: "Bhiwandi", slug: "bhiwandi" },
+              { city: "Kalyan & Dombivli", slug: "kalyan-dombivli" },
               { city: "Mumbai", slug: "mumbai" },
-              { city: "Delhi NCR", slug: "delhi-ncr" },
-              { city: "Bengaluru", slug: "bengaluru" },
-              { city: "Dubai", slug: "dubai" },
-              { city: "New York", slug: "new-york" },
-              { city: "London", slug: "london" },
+              { city: "Navi Mumbai", slug: "navi-mumbai" },
             ].map((loc) => (
               <Link
                 key={loc.slug}
@@ -147,7 +145,9 @@ export function Footer({
             ))}
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-between gap-2 text-white/80">
-            <span>Copyright 2026 Intrio</span>
+            <span>
+              Copyright 2026 {settings.brandName} · Eagle 3D Flooring
+            </span>
             <CookieSettingsTrigger />
           </div>
         </div>

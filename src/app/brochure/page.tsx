@@ -8,12 +8,12 @@ import { getStudioSettingsCached } from "@/lib/settingsRepo";
 export const metadata: Metadata = {
   title: "2026 Studio Lookbook & Interior Design Brochure",
   description:
-    "Download Intrio Studio's 2026 portfolio lookbook, turnkey material specifications, per-sq.ft tier guide, and featured residential & commercial case studies.",
+    "Download Eagle Interior Wala's 2026 portfolio lookbook featuring wooden & SPC flooring, epoxy 3D floors, stretch ceilings, modular kitchens & Thane case studies.",
   alternates: { canonical: "/brochure" },
   openGraph: {
-    title: "2026 Studio Lookbook & Interior Design Brochure | Intrio",
+    title: "2026 Studio Lookbook & Interior Brochure | Eagle Interior Wala",
     description:
-      "Unlock Intrio's printable studio lookbook featuring executed interiors, material guides, and turnkey pricing tiers.",
+      "Unlock Eagle Interior Wala's printable studio lookbook featuring executed Bhiwandi & Thane interiors, material guides, and turnkey pricing tiers.",
     url: "/brochure",
     type: "website",
   },

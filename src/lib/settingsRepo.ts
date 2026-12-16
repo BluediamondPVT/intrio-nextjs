@@ -75,6 +75,15 @@ export async function getStudioSettingsCached(): Promise<StudioSettingsData> {
       doc = (await StudioSettingsModel.findOne({
         key: "default",
       }).lean()) as RawStudioSettingsLean | null;
+    } else if (
+      doc.email === "contact@intrio.com" &&
+      doc.phoneE164 === "+12125550134"
+    ) {
+      await StudioSettingsModel.updateOne(
+        { key: "default" },
+        { $set: defaultStudioSettings }
+      ).catch(() => {});
+      return defaultStudioSettings;
     }
 
     return serializeStudioSettings(doc);

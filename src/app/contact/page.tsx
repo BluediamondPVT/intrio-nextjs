@@ -3,56 +3,47 @@ import Link from "next/link";
 import { PageBanner } from "@/components/common/PageBanner";
 import { ContactForm } from "@/components/contact/ContactForm";
 import { Reveal } from "@/components/ui/Reveal";
+import {
+  GOOGLE_MAPS_PROFILE_URL,
+  GOOGLE_PROFILE_RATING,
+  GOOGLE_PROFILE_REVIEW_COUNT,
+} from "@/data/settings";
 
 export const metadata: Metadata = {
-  title: "Contact & Free Interior Consultation",
+  title: "Contact Eagle Interior Wala | Bhiwandi & Thane Interior Studio",
   description:
-    "Book a free interior design consultation with Intrio across New York, Los Angeles, Chicago, Houston, Miami, or Seattle.",
+    "Visit Eagle Interior Wala (Eagle 3D Flooring) at Chamunda Complex, Narpoli, Bhiwandi or book an on-site interior, 3D flooring & stretch ceiling visit in Thane West & Mumbai.",
   alternates: { canonical: "/contact" },
 };
 
 const offices = [
   {
-    city: "New York",
-    address: "350 5th Ave, New York, NY 10118",
-    phone: "(212) 555-0134",
-    email: "nyc@intrio.com",
+    city: "Bhiwandi Studio (HQ)",
+    address: "Chamunda Complex, Narpoli Gaon, Narpoli, Bhiwandi, Maharashtra 421305",
+    phone: "+91 81800 11030",
+    email: "contact@eagleinteriorwala.com",
     delay: 0,
   },
   {
-    city: "Los Angeles",
-    address: "742 S Hill St, Los Angeles, CA 90014",
-    phone: "(310) 555-0199",
-    email: "la@intrio.com",
+    city: "Thane West Consultation",
+    address: "Serving Hiranandani Estate, Ghodbunder Rd, Majiwada & Kolshet",
+    phone: "+91 81800 11030",
+    email: "contact@eagleinteriorwala.com",
     delay: 0.2,
   },
   {
-    city: "Chicago",
-    address: "233 S Wacker Dr, Chicago, IL 60606",
-    phone: "(312) 555-0147",
-    email: "chicago@intrio.com",
+    city: "Kalyan & Dombivli",
+    address: "On-Site 3D Measurement & Modular Interior Execution",
+    phone: "+91 81800 11030",
+    email: "contact@eagleinteriorwala.com",
     delay: 0.4,
   },
   {
-    city: "Houston",
-    address: "1200 Louisiana St, Houston, TX 77002",
-    phone: "(713) 555-0182",
-    email: "houston@intrio.com",
+    city: "Mumbai & Navi Mumbai",
+    address: "Powai, Mulund, Bandra & Vashi Epoxy 3D, Flooring & Stretch Ceilings",
+    phone: "+91 81800 11030",
+    email: "contact@eagleinteriorwala.com",
     delay: 0.6,
-  },
-  {
-    city: "Miami",
-    address: "100 Biscayne Blvd, Miami, FL 33132",
-    phone: "(305) 555-0174",
-    email: "miami@intrio.com",
-    delay: 0.8,
-  },
-  {
-    city: "Seattle",
-    address: "701 5th Ave, Seattle, WA 98104",
-    phone: "(206) 555-0128",
-    email: "seattle@intrio.com",
-    delay: 1.0,
   },
 ];
 
@@ -72,14 +63,36 @@ export default function ContactPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {offices.map((office) => (
                 <Reveal key={office.city} variant="fadeInUp" delay={office.delay}>
-                  <div>
-                    <h4 className="mb-0">{office.city}</h4>
-                    <div>{office.address}</div>
-                    <div>{office.phone}</div>
-                    <div>{office.email}</div>
+                  <div className="bg-[var(--bg-light)] border border-black/10 p-5 h-full">
+                    <h4 className="mb-1.5 text-[18px]">{office.city}</h4>
+                    <div className="text-[14px] opacity-85 mb-2">
+                      {office.address}
+                    </div>
+                    <div className="text-[14px] font-semibold text-[var(--heading-font-color)]">
+                      {office.phone}
+                    </div>
+                    <div className="text-[13px] opacity-75">{office.email}</div>
                   </div>
                 </Reveal>
               ))}
+              <div className="md:col-span-2 bg-[var(--bg-dark-1)] text-white p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="text-[11px] uppercase tracking-[1.6px] text-[#C98F65] font-semibold">
+                    Verified Local Business · Eagle 3D Flooring
+                  </div>
+                  <div className="text-[16px] font-medium mt-0.5">
+                    {GOOGLE_PROFILE_RATING} ★ Rated ({GOOGLE_PROFILE_REVIEW_COUNT}+ Google Reviews)
+                  </div>
+                </div>
+                <a
+                  href={GOOGLE_MAPS_PROFILE_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="px-4 py-2.5 bg-[var(--primary-color)] hover:bg-white hover:text-[var(--heading-font-color)] text-white text-[12px] uppercase tracking-wider font-semibold no-underline transition-colors shrink-0 self-start sm:self-center"
+                >
+                  Open in Google Maps →
+                </a>
+              </div>
             </div>
 
             {/* Contact Form */}

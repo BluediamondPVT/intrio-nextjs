@@ -10,12 +10,13 @@ import { getStudioSettingsCached } from "@/lib/settingsRepo";
 export const metadata: Metadata = {
   title: "Interior Design Cost Calculator & Instant Quote",
   description:
-    "Calculate your residential or commercial interior design budget in seconds. Compare finishes, square footage, modular joinery, and execution timelines with Intrio.",
+    "Calculate your 2 BHK, 3 BHK, flooring, stretch ceiling or office interior budget in Thane & Bhiwandi with Eagle Interior Wala.",
   alternates: { canonical: "/cost-calculator" },
   openGraph: {
-    title: "Interior Design Cost Calculator & Instant Quote | Intrio",
+    title:
+      "Interior Design Cost Calculator & Instant Quote | Eagle Interior Wala",
     description:
-      "Estimate home, villa, office, or hospitality interior design investment instantaneously with our interactive turnkey cost calculator.",
+      "Estimate home, villa, flooring, stretch ceiling & office interior design investment instantaneously.",
     url: "/cost-calculator",
     type: "website",
   },
@@ -51,12 +52,12 @@ export default async function CostCalculatorPage() {
   const calculatorSchema = {
     "@context": "https://schema.org",
     "@type": "WebApplication",
-    name: "Intrio Interior Design Cost Calculator",
+    name: `${settings.brandName} Interior Cost Calculator`,
     url: `${siteUrl}/cost-calculator`,
     applicationCategory: "BusinessApplication",
     operatingSystem: "All",
     description:
-      "Interactive interior design budget and turnkey project cost estimator for apartments, villas, offices, and retail spaces.",
+      "Interactive interior design budget and turnkey project cost estimator for Thane & Bhiwandi flats, bungalows, offices, and retail spaces.",
     provider: {
       "@type": "InteriorDesigner",
       name: settings.brandName,

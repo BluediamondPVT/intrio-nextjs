@@ -42,17 +42,17 @@ function buildTemplates(name: string) {
     {
       id: "consult",
       label: "Consultation Call",
-      text: `Hi ${firstName}, thank you for reaching out to Intrio Interior Design! We received your inquiry and would love to schedule a quick 15-minute consultation call to discuss your space, style preferences, and timeline. What time works best for you today?`,
+      text: `Hi ${firstName}, thank you for reaching out to Eagle Interior Wala (Eagle 3D Flooring)! We received your inquiry and would love to schedule a quick consultation or free site measurement across Thane / Bhiwandi. What time works best for you today?`,
     },
     {
       id: "portfolio",
       label: "Ask Area & Share Ideas",
-      text: `Hi ${firstName}, thanks for contacting Intrio Studio! Could you share your property location, approximate area (sq. ft.), and whether it's residential or commercial so we can send tailored project ideas and an estimated budget?`,
+      text: `Hi ${firstName}, thanks for contacting Eagle Interior Wala! Could you share your flat location (e.g. Thane West / Bhiwandi), approximate carpet area, and services needed (flooring, stretch ceiling, kitchen, or full interior) so we can share tailored designs & quotes?`,
     },
     {
       id: "followup",
       label: "Quick Follow-Up",
-      text: `Hi ${firstName}, following up on your recent inquiry with Intrio Interior Design. Let us know if you would like to review concept mood boards or book a free design consultation with our team.`,
+      text: `Hi ${firstName}, following up on your recent inquiry with Eagle Interior Wala. Let us know if you would like to visit our Chamunda Complex showroom or book a free home catalog visit.`,
     },
   ];
 }
@@ -85,7 +85,7 @@ export function LeadQuickActions({
     : "#";
   const telHref = `tel:${lead.phone.replace(/[^\d+]/g, "")}`;
   const mailHref = `mailto:${lead.email}?subject=${encodeURIComponent(
-    "Re: Your Interior Design Inquiry — Intrio Studio"
+    "Re: Your Interior Design Inquiry — Eagle Interior Wala"
   )}&body=${encodeURIComponent(replyText)}`;
 
   const logChannelAction = async (

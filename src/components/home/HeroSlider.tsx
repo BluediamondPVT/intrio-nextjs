@@ -12,9 +12,9 @@ import { useIsClient, useIsDesktop } from "@/hooks/useClientEnv";
 const slides = ["/images/slider/1.webp", "/images/slider-wide/2.webp"];
 
 const bottomHighlights = [
-  { text: "Functional Space Planning", delay: 0.8 },
-  { text: "Stylish Material Selection", delay: 1.0 },
-  { text: "Tailored Design Concepts", delay: 1.2 },
+  { text: "Wooden, SPC & Epoxy 3D Flooring", delay: 0.8 },
+  { text: "Stretch Ceilings & 3D Wallpapers", delay: 1.0 },
+  { text: "Turnkey Bhiwandi & Thane Interiors", delay: 1.2 },
 ];
 
 export function HeroSlider() {
@@ -47,9 +47,9 @@ export function HeroSlider() {
             <div className="lg:ml-[8.333333%] lg:w-1/3">
               <Reveal variant="fadeInLeft" delay={0.4}>
                 <p className="mb-0">
-                  We design refined interiors that blend comfort and style, creating spaces that
-                  feel inviting and functional while reflecting your personality with thoughtful
-                  details and timeless elegance.
+                  We transform homes &amp; commercial spaces across Thane and Bhiwandi with waterproof
+                  wooden &amp; SPC flooring, seamless epoxy 3D floors, backlit stretch ceilings, custom
+                  3D wallpapers, and turnkey modular interiors.
                 </p>
               </Reveal>
             </div>
@@ -101,7 +101,7 @@ export function HeroSlider() {
                   <div className="w-full h-full relative">
                     <Image
                       src={src}
-                      alt={`Intrio luxury interior showcase ${idx + 1}`}
+                      alt={`Eagle Interior Wala interior and 3D flooring showcase ${idx + 1}`}
                       fill
                       priority={idx === 0}
                       sizes="100vw"

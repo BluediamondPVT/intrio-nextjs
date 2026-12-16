@@ -8,6 +8,11 @@ import "swiper/css";
 import "swiper/css/pagination";
 import { Autoplay, Pagination } from "swiper/modules";
 import { Swiper, SwiperSlide } from "swiper/react";
+import {
+  GOOGLE_MAPS_PROFILE_URL,
+  GOOGLE_PROFILE_RATING,
+  GOOGLE_PROFILE_REVIEW_COUNT,
+} from "@/data/settings";
 import { testimonials as defaultTestimonials, type TestimonialItem } from "@/data/testimonials";
 import { useIsClient } from "@/hooks/useClientEnv";
 
@@ -17,13 +22,11 @@ export function TestimonialsSection({
   items?: TestimonialItem[];
 }) {
   const list = items && items.length > 0 ? items : defaultTestimonials;
-  const avgRating = (
-    list.reduce(
-      (sum, item) => sum + Math.min(5, Math.max(1, item.rating ?? 5)),
-      0
-    ) / Math.max(1, list.length)
-  ).toFixed(1);
-  const googleCount = list.filter((i) => i.source === "google").length;
+  const googleCount = Math.max(
+    GOOGLE_PROFILE_REVIEW_COUNT,
+    list.filter((i) => i.source === "google").length
+  );
+  const avgRating = GOOGLE_PROFILE_RATING.toFixed(1);
   const sectionRef = useRef<HTMLElement>(null);
   const mounted = useIsClient();
 
@@ -57,7 +60,12 @@ export function TestimonialsSection({
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 justify-center">
           <div className="md:col-span-4 space-y-4">
             <div className="subtitle mb-0">Testimonials</div>
-            <div className="inline-flex items-center gap-3 px-4 py-2.5 bg-white/10 border border-white/15 backdrop-blur-xs">
+            <a
+              href={GOOGLE_MAPS_PROFILE_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-3 px-4 py-2.5 bg-white/10 hover:bg-white/15 border border-white/15 backdrop-blur-xs no-underline transition-colors"
+            >
               <Image
                 src="/images/misc/google-icon.svg"
                 alt="Google Reviews"
@@ -67,15 +75,13 @@ export function TestimonialsSection({
               />
               <div className="text-[12.5px] leading-tight">
                 <div className="font-semibold text-white">
-                  {avgRating} ★ Rated Studio
+                  {avgRating} ★ Rated on Google
                 </div>
-                <div className="text-[11px] text-white/70">
-                  {googleCount > 0
-                    ? `${googleCount} Verified Google Review${googleCount === 1 ? "" : "s"}`
-                    : `${list.length} Client Reviews`}
+                <div className="text-[11px] text-[#E8C8AC]">
+                  {googleCount}+ Verified Google Reviews →
                 </div>
               </div>
-            </div>
+            </a>
           </div>
 
           <div className="md:col-span-7">

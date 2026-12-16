@@ -6,9 +6,9 @@ import { Reveal } from "@/components/ui/Reveal";
 import { getPublishedServicesCached } from "@/lib/servicesRepo";
 
 export const metadata: Metadata = {
-  title: "Interior Design Services",
+  title: "Interior, 3D Flooring & Stretch Ceiling Services",
   description:
-    "Explore Intrio's residential, commercial, renovation, 3D rendering, concept development, and furniture curation services.",
+    "Explore Wooden & SPC Flooring, Epoxy 3D & Metallic Flooring, Stretch Ceilings, 3D Wallpapers, Modular Kitchens, and Turnkey Interiors by Eagle Interior Wala.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,7 +19,7 @@ export default async function ServicesPage() {
       <PageBanner
         title="Services"
         crumb="Services"
-        description="We create inspiring interiors that combine comfort, functionality, and timeless design. Every space is thoughtfully tailored to reflect your lifestyle and needs."
+        description="Specialist Wooden & SPC Flooring, Epoxy 3D resin floors, Stretch Ceilings, 3D Wallpapers, Modular Woodwork, and complete Turnkey execution under one roof."
       />
 
       <section className="intrio-section">

@@ -34,10 +34,10 @@ function buildInitialDraft(initialProject?: ProjectItem): ProjectItem {
     introText: "",
     headline: "",
     description: "",
-    location: "New York, NY",
+    location: "Thane West, Maharashtra",
     year: String(new Date().getFullYear()),
     client: "",
-    budget: "$50K - $100K",
+    budget: "₹5L - ₹12L",
     serviceType: "Residential Interior Design",
     tags: ["Contemporary"],
     gallery: ["/images/misc/l1.webp", "/images/misc/l2.webp", "/images/misc/l3.webp"],
@@ -158,11 +158,12 @@ export function ProjectEditor({
         form.description.trim() ||
         "Every element in this space was curated for balance, functionality, and lasting architectural elegance.",
       client: form.client.trim() || "Private Client",
-      metaTitle: form.metaTitle.trim() || `${cleanTitle} | Intrio Interior Design`,
+      metaTitle:
+        form.metaTitle.trim() || `${cleanTitle} | Eagle Interior Wala`,
       metaDescription:
         form.metaDescription.trim() ||
         form.introText.trim() ||
-        `Explore ${cleanTitle} by Intrio Interior Design Studio.`,
+        `Explore ${cleanTitle} executed by Eagle Interior Wala in Thane & Bhiwandi.`,
       updatedAt: new Date().toISOString(),
     });
   };
@@ -448,7 +449,7 @@ export function ProjectEditor({
                 type="text"
                 value={form.metaTitle}
                 onChange={(e) => updateField("metaTitle", e.target.value)}
-                placeholder={`${form.title || "Project Title"} | Intrio Interior Design`}
+                placeholder={`${form.title || "Project Title"} | Eagle Interior Wala`}
                 className={inputClass}
               />
             </div>
@@ -470,15 +471,15 @@ export function ProjectEditor({
             {/* Live Search Preview */}
             <div className="p-4 bg-white border border-black/10">
               <div className="text-[12px] text-[#006621] mb-1 truncate">
-                https://intrio.com/projects/{previewSlug}
+                https://eagleinteriorwala.com/projects/{previewSlug}
               </div>
               <div className="text-[18px] text-[#1a0dab] font-medium leading-snug mb-1">
-                {form.metaTitle || `${form.title || "Untitled Project"} | Intrio Interior Design`}
+                {form.metaTitle || `${form.title || "Untitled Project"} | Eagle Interior Wala`}
               </div>
               <div className="text-[13px] text-[#545454] leading-relaxed line-clamp-2">
                 {form.metaDescription ||
                   form.introText ||
-                  "Explore bespoke residential and commercial interior design by Intrio Studio."}
+                  "Explore turnkey interiors, wooden flooring & stretch ceilings by Eagle Interior Wala."}
               </div>
             </div>
           </div>

@@ -3,22 +3,40 @@ import Link from "next/link";
 import { ProjectGallery } from "@/components/projects/ProjectGallery";
 import { ProjectHero } from "@/components/projects/ProjectHero";
 import { RelatedProjectsCarousel } from "@/components/projects/RelatedProjectsCarousel";
+import { ContextualLinksBox } from "@/components/seo/ContextualLinksBox";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { BeforeAfterSlider } from "@/components/ui/BeforeAfterSlider";
 import { Reveal } from "@/components/ui/Reveal";
 import { getProjectSpecs, type ProjectItem } from "@/data/projects";
+import { homeServices, type ServiceItem } from "@/data/services";
+import {
+  matchRelevantLocations,
+  matchRelevantServices,
+} from "@/lib/internalLinks";
 
 interface ProjectDetailsViewProps {
   project: ProjectItem;
   relatedProjects: ProjectItem[];
+  services?: ServiceItem[];
 }
 
 export function ProjectDetailsView({
   project,
   relatedProjects,
+  services = homeServices,
 }: ProjectDetailsViewProps) {
   const specs = getProjectSpecs(project);
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+  const projectContextText = [
+    project.title,
+    project.serviceType,
+    project.location,
+    project.description,
+    project.headline,
+    ...project.tags,
+  ];
+  const matchedServices = matchRelevantServices(projectContextText, services, 3);
+  const matchedLocations = matchRelevantLocations(projectContextText, 3);
 
   return (
     <main>
@@ -144,6 +162,13 @@ export function ProjectDetailsView({
           )}
 
           <ProjectGallery images={project.gallery} projectTitle={project.title} />
+
+          <ContextualLinksBox
+            heading={`Want a Similar ${project.serviceType || "Interior"} Transformation?`}
+            description="Review the design services behind this project or calculate your own turnkey budget based on carpet area and finish grade."
+            services={matchedServices}
+            locations={matchedLocations}
+          />
         </div>
       </section>
 

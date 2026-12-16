@@ -346,7 +346,7 @@ export function AdminDashboard() {
       }
       setProjects(data.projects);
       setConfirmReset(false);
-      setToast("Restored 6 default Intrio projects in MongoDB.");
+      setToast("Restored 6 default Eagle Interior Wala projects in MongoDB.");
       router.refresh();
     } catch {
       setApiError("Network error while resetting demo projects.");
@@ -462,7 +462,7 @@ export function AdminDashboard() {
       }
       setBlogs(data.blogs);
       setConfirmReset(false);
-      setToast("Restored 6 default Intrio SEO articles in MongoDB.");
+      setToast("Restored 6 default Eagle Interior Wala SEO articles in MongoDB.");
       router.refresh();
     } catch {
       setApiError("Network error while resetting demo articles.");
@@ -707,7 +707,7 @@ export function AdminDashboard() {
                 <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
                   <div>
                     <Reveal variant="fadeInUp">
-                      <div className="subtitle">Intrio Studio CMS</div>
+                      <div className="subtitle">Eagle Interior Wala CMS</div>
                       <h1 className="text-[36px] md:text-[52px] leading-[1] mb-2">
                         Project Portfolio
                       </h1>

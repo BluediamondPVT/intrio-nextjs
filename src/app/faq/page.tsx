@@ -7,7 +7,7 @@ import { faqCategories } from "@/data/faq";
 export const metadata: Metadata = {
   title: "Frequently Asked Questions",
   description:
-    "Answers to common questions about Intrio's interior design process, timelines, 3D visualization, renovations, and pricing packages.",
+    "Answers to common questions about Eagle Interior Wala's waterproof SPC flooring, epoxy 3D surfaces, stretch ceilings, modular kitchens & turnkey interior pricing.",
   alternates: { canonical: "/faq" },
 };
 
@@ -34,7 +34,7 @@ export default function FaqPage() {
       <PageBanner
         title="FAQ"
         crumb="FAQ"
-        description="We create inspiring interiors that combine comfort, functionality, and timeless design. Every space is thoughtfully tailored to reflect your lifestyle and needs."
+        description="Clear answers about our Bhiwandi showroom, Thane site visits, monsoon-safe BWP materials, flooring timelines, and turnkey packages."
       />
 
       <section className="intrio-section">

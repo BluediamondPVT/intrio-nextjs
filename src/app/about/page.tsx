@@ -8,17 +8,17 @@ import { Reveal } from "@/components/ui/Reveal";
 import { getPublishedTestimonialsCached } from "@/lib/testimonialsRepo";
 
 export const metadata: Metadata = {
-  title: "About Our Interior Design Studio",
+  title: "About Eagle Interior Wala | Bhiwandi & Thane Interior Studio",
   description:
-    "Meet Intrio's experienced design team with 20+ years of interior architecture expertise, 150+ awards, and 23,000+ satisfied clients.",
+    "Discover Eagle Interior Wala (a unit of Eagle 3D Flooring, 4.9★ Rated) at Chamunda Complex, Narpoli, Bhiwandi serving Thane West & Mumbai.",
   alternates: { canonical: "/about" },
 };
 
 const stats = [
-  { to: 65250, label: "Design Hours Completed", delay: 0 },
-  { to: 23160, label: "Satisfied Clients", delay: 0.2 },
-  { to: 150, label: "Awards Winning", delay: 0.4 },
-  { to: 20, label: "Years of Design Experience", delay: 0.6 },
+  { to: 350, label: "Interiors & 3D Floors Delivered", delay: 0 },
+  { to: 129, label: "4.9★ Google Verified Reviews", delay: 0.2 },
+  { to: 5000, label: "Custom 3D Wallpaper & Mural Prints", delay: 0.4 },
+  { to: 10, label: "Years of Local Execution Trust", delay: 0.6 },
 ];
 
 export default async function AboutPage() {
@@ -28,7 +28,7 @@ export default async function AboutPage() {
       <PageBanner
         title="About Us"
         crumb="About Us"
-        description="We create inspiring interiors that combine comfort, functionality, and timeless design. Every space is thoughtfully tailored to reflect your lifestyle and needs."
+        description="Backed by Eagle 3D Flooring (4.9★ Rated across 129+ Google reviews), we bring honest craftsmanship, moisture-proof materials, and turnkey interior execution to Bhiwandi, Thane, and Mumbai."
       />
 
       <section className="intrio-section">
@@ -40,7 +40,7 @@ export default async function AboutPage() {
                   <Reveal variant="scaleIn">
                     <Image
                       src="/images/misc/s1.webp"
-                      alt="About Intrio"
+                      alt="Eagle Interior Wala Narpoli Bhiwandi Studio"
                       width={800}
                       height={1000}
                       sizes="(max-width: 768px) 100vw, 50vw"
@@ -52,29 +52,25 @@ export default async function AboutPage() {
             </div>
 
             <div>
-              <div className="subtitle">About Us</div>
+              <div className="subtitle">Our Studio Story</div>
               <Reveal variant="fadeInRight" delay={0.2}>
-                <h2>We’re committed to turning your vision into reality</h2>
+                <h2>From Chamunda Complex Bhiwandi to Premium Homes Across Thane</h2>
               </Reveal>
               <Reveal variant="fadeInRight" delay={0.4}>
                 <p className="mb-6">
-                  We create spaces that go beyond being visually stunning, they are thoughtfully
-                  designed to be highly functional, deeply personal, and a true reflection of who
-                  you are. Every project we undertake is approached with a careful balance of
-                  creativity and practicality, ensuring that each element not only looks beautiful
-                  but also serves a meaningful purpose in your daily life.
+                  What began as Eagle 3D Flooring in Narpoli, Bhiwandi grew into a full-service
+                  turnkey interior studio after hundreds of homeowners asked us to handle their
+                  entire home—wooden &amp; SPC flooring, translucent stretch ceilings, 3D murals,
+                  waterproof BWP kitchens, and wardrobes—under one accountable team without
+                  middleman markups.
                 </p>
               </Reveal>
               <Reveal variant="fadeInRight" delay={0.6}>
                 <div className="text-right">
-                  <Image
-                    src="/images/misc/signature.webp"
-                    alt="John Smith Signature"
-                    width={150}
-                    height={60}
-                    className="w-[150px] h-auto ml-auto mb-2"
-                  />
-                  <h3 className="hs-5 mb-0">John Smith</h3>
+                  <h3 className="hs-5 mb-0">Eagle Interior Wala Team</h3>
+                  <div className="text-[13px] opacity-70">
+                    Chamunda Complex, Narpoli, Bhiwandi
+                  </div>
                 </div>
               </Reveal>
             </div>

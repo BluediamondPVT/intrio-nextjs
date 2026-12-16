@@ -91,7 +91,7 @@ export function LoginView() {
           <motion.img
             key={showcaseSlides[slideIdx]}
             src={showcaseSlides[slideIdx]}
-            alt="Intrio architectural interior"
+            alt="Eagle Interior Wala architectural interior"
             initial={{ opacity: 0, scale: 1.08 }}
             animate={{ opacity: 1, scale: 1 }}
             exit={{ opacity: 0 }}
@@ -108,7 +108,7 @@ export function LoginView() {
           <Link href="/" className="inline-block">
             <Image
               src="/images/logo-white.webp"
-              alt="Intrio"
+              alt="Eagle Interior Wala"
               width={140}
               height={38}
               className="w-[140px] h-auto"
@@ -138,8 +138,8 @@ export function LoginView() {
           </Reveal>
           <Reveal variant="fadeInUp" delay={0.3}>
             <p className="max-w-lg text-white/80 mb-10">
-              Manage Intrio&apos;s featured residential and commercial projects, upload showcase
-              galleries, and optimize SEO metadata directly in MongoDB.
+              Manage Eagle Interior Wala&apos;s Thane &amp; Bhiwandi projects, services, showcase
+              galleries, and SEO metadata directly in MongoDB.
             </p>
           </Reveal>
 
@@ -174,7 +174,7 @@ export function LoginView() {
             <div className="subtitle">Authorized Access</div>
             <h2 className="mb-2">Admin Sign In</h2>
             <p className="mb-8 text-[15px]">
-              Enter your studio credentials to open the Intrio portfolio manager.
+              Enter your studio credentials to open the Eagle Interior Wala portfolio manager.
             </p>
           </Reveal>
 

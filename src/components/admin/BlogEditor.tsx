@@ -149,7 +149,7 @@ function buildInitialBlog(initialBlog?: BlogPost): BlogPost {
     image: "/images/blog/1.webp",
     imageAlt: "",
     ogImage: "",
-    author: "Intrio Editorial",
+    author: "Eagle Interior Wala Editorial",
     avatar: "/images/testimonial/1.webp",
     date: displayDate,
     isoDate: todayIso,
@@ -254,20 +254,22 @@ export function BlogEditor({
     const baseTitle = form.title.trim() || "Interior Design Guide";
     const nextMetaTitle =
       baseTitle.length <= 45
-        ? `${baseTitle} | Intrio Studio`
+        ? `${baseTitle} | Eagle Interior Wala`
         : baseTitle.slice(0, 58);
 
     const rawDesc =
       form.excerpt.trim() ||
       form.intro.trim() ||
-      `Explore ${kw || baseTitle} tips and architectural insights from Intrio Interior Design Studio.`;
+      `Explore ${kw || baseTitle} insights for Thane & Bhiwandi homes by Eagle Interior Wala.`;
     const nextMetaDesc = rawDesc.slice(0, 155);
 
     setForm((prev) => ({
       ...prev,
       metaTitle: prev.metaTitle.trim() || nextMetaTitle,
       metaDescription: prev.metaDescription.trim() || nextMetaDesc,
-      imageAlt: prev.imageAlt.trim() || `${baseTitle} — Intrio interior design`,
+      imageAlt:
+        prev.imageAlt.trim() ||
+        `${baseTitle} — Eagle Interior Wala interior design`,
       readTime: `${Math.max(1, Math.ceil(seoReport.wordCount / 200))} min read`,
     }));
   };
@@ -327,7 +329,7 @@ export function BlogEditor({
       ogImage: form.ogImage.trim() || form.image,
       principles: cleanPrinciples,
       faqs: cleanFaqs,
-      metaTitle: form.metaTitle.trim() || `${cleanTitle} | Intrio Blog`,
+      metaTitle: form.metaTitle.trim() || `${cleanTitle} | Eagle Interior Wala`,
       metaDescription:
         form.metaDescription.trim() ||
         form.excerpt.trim() ||
@@ -868,7 +870,7 @@ export function BlogEditor({
                 type="text"
                 value={form.metaTitle}
                 onChange={(e) => updateField("metaTitle", e.target.value)}
-                placeholder={`${form.title || "Article Title"} | Intrio Blog`}
+                placeholder={`${form.title || "Article Title"} | Eagle Interior Wala`}
                 className={inputClass}
               />
             </div>
@@ -930,16 +932,16 @@ export function BlogEditor({
                 <span>Google SERP Preview</span>
               </div>
               <div className="text-[12px] text-[#006621] mb-1 truncate">
-                https://intrio.com/blog/{previewSlug}
+                https://eagleinteriorwala.com/blog/{previewSlug}
               </div>
               <div className="text-[18px] text-[#1a0dab] font-medium leading-snug mb-1">
-                {form.metaTitle || `${form.title || "Untitled Article"} | Intrio Blog`}
+                {form.metaTitle || `${form.title || "Untitled Article"} | Eagle Interior Wala`}
               </div>
               <div className="text-[13px] text-[#545454] leading-relaxed line-clamp-2">
                 {form.metaDescription ||
                   form.excerpt ||
                   form.intro ||
-                  "Interior design insights and practical spatial planning tips by Intrio."}
+                  "Interior design, flooring & ceiling tips for Thane and Bhiwandi homes by Eagle Interior Wala."}
               </div>
             </div>
           </div>

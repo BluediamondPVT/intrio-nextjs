@@ -2,6 +2,11 @@ import type { Metadata } from "next";
 import { Google_Sans } from "next/font/google";
 import { SiteShell } from "@/components/layout/SiteShell";
 import { JsonLd } from "@/components/seo/JsonLd";
+import {
+  GOOGLE_MAPS_PROFILE_URL,
+  GOOGLE_PROFILE_RATING,
+  GOOGLE_PROFILE_REVIEW_COUNT,
+} from "@/data/settings";
 import { getStudioSettingsCached } from "@/lib/settingsRepo";
 import { getPublishedTestimonialsCached } from "@/lib/testimonialsRepo";
 import "./globals.css";
@@ -24,25 +29,31 @@ const googleVerification =
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Intrio — Luxury Residential & Commercial Interior Design",
-    template: "%s | Intrio — Interior Design",
+    default:
+      "Eagle Interior Wala — Luxury Interiors, 3D Flooring & Stretch Ceilings in Thane & Bhiwandi",
+    template: "%s | Eagle Interior Wala",
   },
   description:
-    "Intrio designs refined residential and commercial interiors blending comfort, spatial flow, bespoke furniture curation, and timeless architectural elegance.",
+    "Eagle Interior Wala (Eagle 3D Flooring · 4.9★ Rated) crafts bespoke modular interiors, wooden & SPC flooring, epoxy 3D floors, 3D wallpapers, and stretch ceilings across Thane, Bhiwandi & Mumbai.",
   keywords: [
-    "interior design studio",
-    "luxury residential interior design",
-    "commercial interior design",
-    "space planning",
-    "3D interior rendering",
-    "furniture curation",
-    "Intrio",
+    "Eagle Interior Wala",
+    "Eagle 3D Flooring",
+    "interior designer in Thane",
+    "interior designer in Bhiwandi",
+    "wooden flooring Thane",
+    "epoxy 3D flooring Bhiwandi",
+    "stretch ceiling Mumbai",
+    "3D wallpaper Thane West",
+    "turnkey home interiors",
   ],
   alternates: {
     canonical: "/",
     types: {
       "application/rss+xml": [
-        { url: "/feed.xml", title: "Intrio Interior Design Blog & Portfolio RSS" },
+        {
+          url: "/feed.xml",
+          title: "Eagle Interior Wala Blog & Portfolio RSS",
+        },
       ],
     },
   },
@@ -51,17 +62,18 @@ export const metadata: Metadata = {
     : {}),
   openGraph: {
     type: "website",
-    siteName: "Intrio — Interior Design",
-    title: "Intrio — Luxury Residential & Commercial Interior Design",
+    siteName: "Eagle Interior Wala",
+    title:
+      "Eagle Interior Wala — Luxury Interiors, 3D Flooring & Stretch Ceilings",
     description:
-      "We design refined interiors that blend comfort and style, creating spaces that feel inviting and functional.",
+      "Turnkey interior architecture, wooden & SPC flooring, 3D wallpapers, and stretch ceilings serving Thane, Bhiwandi, and Mumbai.",
     images: ["/images/slider/1.webp"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Intrio — Interior Design",
+    title: "Eagle Interior Wala — Interior Design & 3D Flooring",
     description:
-      "Refined residential and commercial interior design, space planning, and 3D visualization.",
+      "Turnkey interior design, modular kitchens, wooden flooring, and stretch ceilings in Thane & Bhiwandi.",
     images: ["/images/slider/1.webp"],
   },
   robots: {
@@ -94,22 +106,13 @@ export default async function RootLayout({
     settings.social.instagram,
     settings.social.twitter,
     settings.social.youtube,
+    GOOGLE_MAPS_PROFILE_URL,
   ]
     .map((u) => (u || "").trim())
     .filter((u) => /^https?:\/\//i.test(u));
 
-  const reviewCount = testimonials.length;
-  const avgRating =
-    reviewCount > 0
-      ? Number(
-          (
-            testimonials.reduce(
-              (acc, t) => acc + Math.min(5, Math.max(1, t.rating ?? 5)),
-              0
-            ) / reviewCount
-          ).toFixed(1)
-        )
-      : 5;
+  const reviewCount = Math.max(GOOGLE_PROFILE_REVIEW_COUNT, testimonials.length);
+  const avgRating = GOOGLE_PROFILE_RATING;
 
   return (
     <html lang="en" className={googleSans.variable}>
@@ -118,12 +121,13 @@ export default async function RootLayout({
           data={{
             "@context": "https://schema.org",
             "@type": "InteriorDesigner",
-            name: `${settings.brandName} Interior Design`,
+            name: settings.brandName,
+            alternateName: "Eagle 3D Flooring",
             url: siteUrl,
             logo: `${siteUrl}/images/logo.webp`,
             image: `${siteUrl}/images/slider/1.webp`,
             description:
-              "Full-service residential and commercial interior design studio specializing in space planning, concept development, 3D rendering, and bespoke furnishings.",
+              "Turnkey residential & commercial interior studio specializing in wooden & SPC flooring, epoxy 3D flooring, stretch ceilings, 3D wallpapers, and modular interiors across Thane & Bhiwandi.",
             telephone: settings.phoneDisplay,
             email: settings.email,
             priceRange: "$$ - $$$",
@@ -133,23 +137,27 @@ export default async function RootLayout({
               "Thane West",
               "Ghodbunder Road",
               "Bhiwandi",
-              "Mumbai",
               "Kalyan",
+              "Mumbai",
             ],
             ...(sameAs.length > 0 ? { sameAs } : {}),
             address: {
               "@type": "PostalAddress",
               streetAddress: settings.address,
+              addressLocality: "Narpoli, Bhiwandi",
+              addressRegion: "Maharashtra",
+              postalCode: "421305",
+              addressCountry: "IN",
             },
-            ...(reviewCount > 0
+            aggregateRating: {
+              "@type": "AggregateRating",
+              ratingValue: String(avgRating),
+              bestRating: "5",
+              worstRating: "1",
+              reviewCount: String(reviewCount),
+            },
+            ...(testimonials.length > 0
               ? {
-                  aggregateRating: {
-                    "@type": "AggregateRating",
-                    ratingValue: String(avgRating),
-                    bestRating: "5",
-                    worstRating: "1",
-                    reviewCount: String(reviewCount),
-                  },
                   review: testimonials.slice(0, 5).map((item) => ({
                     "@type": "Review",
                     author: {

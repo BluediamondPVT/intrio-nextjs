@@ -18,6 +18,14 @@ declare global {
 async function runSeed(): Promise<void> {
   await connectDB();
 
+  // Auto-upgrade legacy Intrio demo projects -> Eagle Interior Wala Thane/Bhiwandi projects
+  const hasLegacyProject = await ProjectModel.exists({
+    slug: "modern-minimalist-living-room",
+  });
+  if (hasLegacyProject) {
+    await ProjectModel.deleteMany({});
+  }
+
   const projectCount = await ProjectModel.estimatedDocumentCount();
   if (projectCount === 0) {
     const docs = defaultProjects.map((project) => {
@@ -27,6 +35,15 @@ async function runSeed(): Promise<void> {
       return rest;
     });
     await ProjectModel.insertMany(docs, { ordered: false }).catch(() => {});
+  }
+
+  // Auto-upgrade legacy Intrio demo blogs -> Thane & Bhiwandi SEO blog articles
+  const hasLegacyBlog = await BlogPostModel.exists({
+    slug: "smart-layout-planning",
+  });
+  if (hasLegacyBlog) {
+    await BlogPostModel.deleteMany({});
+    await BlogCommentModel.deleteMany({ blogSlug: "smart-layout-planning" });
   }
 
   const blogCount = await BlogPostModel.estimatedDocumentCount();
@@ -43,15 +60,23 @@ async function runSeed(): Promise<void> {
   const commentCount = await BlogCommentModel.estimatedDocumentCount();
   if (commentCount === 0) {
     const commentDocs = initialComments.map((c) => ({
-      blogSlug: c.blogSlug || "smart-layout-planning",
+      blogSlug: c.blogSlug || blogPosts[0].slug,
       name: c.name,
-      email: "reader@intrio.com",
+      email: "reader@eagleinteriorwala.com",
       avatar: c.avatar,
       text: c.text,
     }));
     await BlogCommentModel.insertMany(commentDocs, { ordered: false }).catch(
       () => {}
     );
+  }
+
+  // Auto-upgrade legacy Intrio demo services -> Eagle Interior Wala 6 dedicated services
+  const hasLegacyService = await ServiceModel.exists({
+    slug: "furniture-decor-selection",
+  });
+  if (hasLegacyService) {
+    await ServiceModel.deleteMany({});
   }
 
   const serviceCount = await ServiceModel.estimatedDocumentCount();
@@ -79,12 +104,23 @@ async function runSeed(): Promise<void> {
     );
   }
 
+  // Auto-upgrade legacy Intrio demo testimonials -> real Bhiwandi/Thane Google-verified reviews
+  const hasLegacyTestimonial = await TestimonialModel.exists({
+    author: "Anna L., Paris",
+  });
+  if (hasLegacyTestimonial) {
+    await TestimonialModel.deleteMany({});
+  }
+
   const testimonialCount = await TestimonialModel.estimatedDocumentCount();
   if (testimonialCount === 0) {
     const testimonialDocs = testimonials.map((t, idx) => ({
       quote: t.quote,
       author: t.author,
-      rating: 5,
+      rating: t.rating ?? 5,
+      source: t.source ?? "google",
+      city: t.city ?? "",
+      googleReviewUrl: t.googleReviewUrl ?? "",
       published: true,
       order: idx,
     }));
